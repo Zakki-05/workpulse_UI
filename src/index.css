@@ -1,25 +1,56 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
 
 @theme {
-  --color-background: oklch(0.99 0 0);
-  --color-foreground: oklch(0.145 0 0);
-  --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.145 0 0);
-  --color-primary: oklch(0.488 0.243 264.376);
-  --color-primary-foreground: oklch(0.985 0 0);
-  --color-muted: oklch(0.96 0 0);
-  --color-muted-foreground: oklch(0.556 0 0);
-  --color-border: oklch(0.922 0 0);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--wp-bg-canvas);
+  --color-foreground: var(--wp-text-primary);
+  --color-card: var(--wp-bg-surface);
+  --color-card-foreground: var(--wp-text-primary);
+  --color-primary: var(--wp-accent);
+  --color-primary-hover: var(--wp-accent-hover);
+  --color-primary-foreground: var(--wp-accent-fg);
+  --color-pulse: var(--wp-pulse);
+  --color-warning: var(--wp-warning);
+  --color-danger: var(--wp-danger);
+  --color-muted: var(--wp-bg-muted);
+  --color-muted-foreground: var(--wp-text-secondary);
+  --color-subtle: var(--wp-text-muted);
+  --color-border: var(--wp-border-hairline);
 }
 
-.dark {
-  --color-background: oklch(0.13 0.01 260);
-  --color-foreground: oklch(0.985 0 0);
-  --color-card: oklch(0.17 0.01 260);
-  --color-card-foreground: oklch(0.985 0 0);
-  --color-primary: oklch(0.62 0.22 264.376);
-  --color-primary-foreground: oklch(0.985 0 0);
-  --color-muted: oklch(0.24 0.01 260);
-  --color-muted-foreground: oklch(0.708 0 0);
-  --color-border: oklch(0.27 0.01 260);
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    background-color: var(--wp-bg-canvas);
+    color: var(--wp-text-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card {
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--wp-border-hover);
+}
+
+.primary-glow {
+  box-shadow: 0 0 20px -4px rgba(99, 102, 241, 0.45);
+}
+
+.obsidian-radial-glow {
+  background-image: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(99, 102, 241, 0.14),
+    transparent 70%
+  );
 }

@@ -4,7 +4,19 @@ import { Download } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
-import { Button, Card, EmptyState, Input } from "@/components/ui/primitives";
+import { Button, Input } from "@/components/ui/primitives";
+import { DataTable, type Column } from "@/components/ui/DataTable";
+
+interface WorkHoursRow {
+  employee_id: string;
+  employee_code: string;
+  full_name: string;
+  days_worked: number;
+  total_work_hours: number;
+  total_break_hours: number;
+  total_overtime_hours: number;
+  billable_hours: number;
+}
 
 export function ReportsPage() {
   const orgId = useAuthStore((s) => s.activeOrganizationId);
@@ -14,7 +26,7 @@ export function ReportsPage() {
   );
   const [endDate, setEndDate] = useState(new Date().toISOString().slice(0, 10));
 
-  const { data: rows = [] } = useQuery({
+  const { data: rows = [], isLoading, isError, error, refetch } = useQuery<WorkHoursRow[]>({
     queryKey: ["reports-work-hours", orgId, startDate, endDate],
     queryFn: async () =>
       (await api.get("/reports/work-hours", { params: { start_date: startDate, end_date: endDate } }))
@@ -39,12 +51,26 @@ export function ReportsPage() {
     }
   };
 
+  const columns: Column<WorkHoursRow>[] = [
+    {
+      key: "code",
+      header: "Code",
+      render: (r) => <span className="font-mono text-xs text-muted-foreground">{r.employee_code}</span>,
+    },
+    { key: "name", header: "Employee", render: (r) => <span className="font-medium">{r.full_name}</span> },
+    { key: "days", header: "Days", render: (r) => <span className="font-mono tabular-nums">{r.days_worked}</span> },
+    { key: "work", header: "Work Hours", render: (r) => <span className="font-mono tabular-nums">{r.total_work_hours}h</span> },
+    { key: "break", header: "Break Hours", render: (r) => <span className="font-mono tabular-nums">{r.total_break_hours}h</span> },
+    { key: "ot", header: "Overtime", render: (r) => <span className="font-mono tabular-nums">{r.total_overtime_hours}h</span> },
+    { key: "billable", header: "Billable", render: (r) => <span className="font-mono tabular-nums">{r.billable_hours}h</span> },
+  ];
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold">Reports &amp; Analytics</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Reports &amp; Analytics</h1>
+          <p className="text-xs text-muted-foreground">
             Export payroll-ready attendance, work-hour, and overtime reports.
           </p>
         </div>
@@ -53,53 +79,28 @@ export function ReportsPage() {
           <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="w-36" />
           <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="w-36" />
           <Button variant="outline" onClick={() => handleExport("csv")}>
-            <Download className="h-4 w-4" /> CSV
+            <Download className="h-3.5 w-3.5" /> CSV
           </Button>
           <Button variant="outline" onClick={() => handleExport("excel")}>
-            <Download className="h-4 w-4" /> Excel
+            <Download className="h-3.5 w-3.5" /> Excel
           </Button>
           <Button variant="primary" onClick={() => handleExport("pdf")}>
-            <Download className="h-4 w-4" /> PDF
+            <Download className="h-3.5 w-3.5" /> PDF
           </Button>
         </div>
       </div>
 
-      <Card className="overflow-hidden">
-        {rows.length === 0 ? (
-          <div className="p-6">
-            <EmptyState title="No report data" description="No completed attendance records in the selected range." />
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-3">Code</th>
-                  <th className="px-4 py-3">Employee</th>
-                  <th className="px-4 py-3">Days</th>
-                  <th className="px-4 py-3">Work Hours</th>
-                  <th className="px-4 py-3">Break Hours</th>
-                  <th className="px-4 py-3">Overtime</th>
-                  <th className="px-4 py-3">Billable</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((r: any) => (
-                  <tr key={r.employee_id}>
-                    <td className="px-4 py-3 font-mono text-xs">{r.employee_code}</td>
-                    <td className="px-4 py-3 font-medium">{r.full_name}</td>
-                    <td className="px-4 py-3">{r.days_worked}</td>
-                    <td className="px-4 py-3">{r.total_work_hours}h</td>
-                    <td className="px-4 py-3">{r.total_break_hours}h</td>
-                    <td className="px-4 py-3">{r.total_overtime_hours}h</td>
-                    <td className="px-4 py-3">{r.billable_hours}h</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+      <DataTable
+        columns={columns}
+        data={rows}
+        rowKey={(r) => r.employee_id}
+        isLoading={isLoading}
+        isError={isError}
+        errorMessage={getApiErrorMessage(error, "Could not load work-hours report.")}
+        onRetry={() => refetch()}
+        emptyTitle="No report data"
+        emptyDescription="No completed attendance records in the selected range."
+      />
     </div>
   );
 }

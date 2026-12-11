@@ -4,7 +4,20 @@ import { MapPin } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
-import { Badge, Button, Card, EmptyState, Skeleton } from "@/components/ui/primitives";
+import { Badge, Button } from "@/components/ui/primitives";
+import { DataTable, type Column } from "@/components/ui/DataTable";
+import { LivePulse } from "@/components/ui/LivePulse";
+
+interface AttendanceRow {
+  id: string;
+  work_date: string;
+  clock_in_at: string;
+  clock_out_at: string | null;
+  total_work_minutes: number;
+  total_break_minutes: number;
+  status: string;
+  is_geofence_verified: boolean;
+}
 
 export function AttendancePage() {
   const queryClient = useQueryClient();
@@ -19,7 +32,13 @@ export function AttendancePage() {
     retry: false,
   });
 
-  const { data: historyData, isLoading } = useQuery({
+  const {
+    data: historyData,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ["attendance-history", orgId],
     queryFn: async () => (await api.get("/attendance/history", { params: { page_size: 20 } })).data,
     enabled: Boolean(orgId),
@@ -66,14 +85,75 @@ export function AttendancePage() {
     onError: (err) => pushToast(getApiErrorMessage(err), "error"),
   });
 
-  const items = historyData?.items ?? [];
+  const columns: Column<AttendanceRow>[] = [
+    {
+      key: "work_date",
+      header: "Date",
+      render: (r) => <span className="font-mono font-medium tabular-nums">{r.work_date}</span>,
+    },
+    {
+      key: "clock_in_at",
+      header: "Clock In",
+      render: (r) => (
+        <span className="font-mono tabular-nums">
+          {new Date(r.clock_in_at).toLocaleTimeString()}
+        </span>
+      ),
+    },
+    {
+      key: "clock_out_at",
+      header: "Clock Out",
+      render: (r) =>
+        r.clock_out_at ? (
+          <span className="font-mono tabular-nums">
+            {new Date(r.clock_out_at).toLocaleTimeString()}
+          </span>
+        ) : (
+          <LivePulse active label="Active" />
+        ),
+    },
+    {
+      key: "work",
+      header: "Work",
+      render: (r) => (
+        <span className="font-mono tabular-nums">{(r.total_work_minutes / 60).toFixed(2)}h</span>
+      ),
+    },
+    {
+      key: "break",
+      header: "Break",
+      render: (r) => <span className="font-mono tabular-nums">{r.total_break_minutes}m</span>,
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (r) => (
+        <Badge
+          variant={
+            r.status === "present" ? "success" : r.status === "late" ? "warning" : "default"
+          }
+        >
+          {r.status}
+        </Badge>
+      ),
+    },
+    {
+      key: "geofence",
+      header: "Geofence",
+      render: (r) => (
+        <span className="text-xs text-muted-foreground">
+          {r.is_geofence_verified ? "Verified" : "Unverified"}
+        </span>
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold">Attendance</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Attendance</h1>
+          <p className="text-xs text-muted-foreground">
             Clock in/out, manage breaks, and review verified attendance logs.
           </p>
         </div>
@@ -85,8 +165,8 @@ export function AttendancePage() {
               checked={includeLocation}
               onChange={(e) => setIncludeLocation(e.target.checked)}
             />
-            <MapPin className="h-3.5 w-3.5 text-primary" />
-            Share GPS for geofence verification
+            <MapPin className="h-3.5 w-3.5 text-primary-hover" />
+            Share GPS for geofence
           </label>
           {!todayData?.is_clocked_in ? (
             <Button onClick={() => clockInMut.mutate()} disabled={clockInMut.isPending}>
@@ -104,67 +184,17 @@ export function AttendancePage() {
         </div>
       </div>
 
-      <Card className="overflow-hidden">
-        {isLoading ? (
-          <div className="space-y-3 p-6">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton key={i} className="h-10" />
-            ))}
-          </div>
-        ) : items.length === 0 ? (
-          <div className="p-6">
-            <EmptyState
-              title="No attendance records yet"
-              description="Clock in to create your first attendance session."
-            />
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Clock In</th>
-                  <th className="px-4 py-3">Clock Out</th>
-                  <th className="px-4 py-3">Work</th>
-                  <th className="px-4 py-3">Break</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Geofence</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {items.map((r: any) => (
-                  <tr key={r.id} className="hover:bg-muted/30">
-                    <td className="px-4 py-3 font-medium">{r.work_date}</td>
-                    <td className="px-4 py-3">{new Date(r.clock_in_at).toLocaleTimeString()}</td>
-                    <td className="px-4 py-3">
-                      {r.clock_out_at ? new Date(r.clock_out_at).toLocaleTimeString() : "Active"}
-                    </td>
-                    <td className="px-4 py-3">{(r.total_work_minutes / 60).toFixed(2)}h</td>
-                    <td className="px-4 py-3">{r.total_break_minutes}m</td>
-                    <td className="px-4 py-3">
-                      <Badge
-                        variant={
-                          r.status === "present"
-                            ? "success"
-                            : r.status === "late"
-                              ? "warning"
-                              : "default"
-                        }
-                      >
-                        {r.status}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-muted-foreground">
-                      {r.is_geofence_verified ? "Verified" : "Unverified"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+      <DataTable
+        columns={columns}
+        data={historyData?.items ?? []}
+        rowKey={(r) => r.id}
+        isLoading={isLoading}
+        isError={isError}
+        errorMessage={getApiErrorMessage(error, "Could not load attendance history.")}
+        onRetry={() => refetch()}
+        emptyTitle="No attendance records yet"
+        emptyDescription="Clock in to create your first attendance session."
+      />
     </div>
   );
 }

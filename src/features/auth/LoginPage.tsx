@@ -47,30 +47,30 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 obsidian-radial-glow">
       <Card className="w-full max-w-md p-8">
         <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground primary-glow">
             WP
           </div>
           <div>
-            <h1 className="text-xl font-semibold">Sign in to WorkPulse</h1>
+            <h1 className="text-lg font-semibold tracking-tight">Sign in to WorkPulse</h1>
             <p className="text-xs text-muted-foreground">Workforce &amp; Attendance Management</p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium">Email</label>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
             <Input type="email" placeholder="you@company.com" {...register("email")} />
-            {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
+            {errors.email && <p className="mt-1 text-xs text-danger">{errors.email.message}</p>}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium">Password</label>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Password</label>
             <Input type="password" placeholder="••••••••" {...register("password")} />
             {errors.password && (
-              <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
+              <p className="mt-1 text-xs text-danger">{errors.password.message}</p>
             )}
           </div>
 
@@ -86,7 +86,7 @@ export function LoginPage() {
 
         <p className="mt-5 text-center text-xs text-muted-foreground">
           New organization?{" "}
-          <Link to="/register" className="font-medium text-primary hover:underline">
+          <Link to="/register" className="font-medium text-primary-hover hover:underline">
             Create an account
           </Link>
         </p>

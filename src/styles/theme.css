@@ -1,0 +1,33 @@
+:root {
+  --wp-bg-canvas: #fafafa;
+  --wp-bg-surface: #ffffff;
+  --wp-bg-muted: #f4f4f5;
+  --wp-border-hairline: rgba(9, 9, 11, 0.08);
+  --wp-border-hover: rgba(99, 102, 241, 0.35);
+  --wp-accent: #6366f1;
+  --wp-accent-hover: #4f46e5;
+  --wp-accent-fg: #ffffff;
+  --wp-pulse: #10b981;
+  --wp-warning: #f59e0b;
+  --wp-danger: #f43f5e;
+  --wp-text-primary: #09090b;
+  --wp-text-secondary: #52525b;
+  --wp-text-muted: #71717a;
+}
+
+.dark {
+  --wp-bg-canvas: #09090b;
+  --wp-bg-surface: #111114;
+  --wp-bg-muted: #18181b;
+  --wp-border-hairline: rgba(255, 255, 255, 0.08);
+  --wp-border-hover: rgba(129, 140, 248, 0.35);
+  --wp-accent: #6366f1;
+  --wp-accent-hover: #818cf8;
+  --wp-accent-fg: #fafafa;
+  --wp-pulse: #10b981;
+  --wp-warning: #f59e0b;
+  --wp-danger: #f43f5e;
+  --wp-text-primary: #fafafa;
+  --wp-text-secondary: #a1a1aa;
+  --wp-text-muted: #52525b;
+}

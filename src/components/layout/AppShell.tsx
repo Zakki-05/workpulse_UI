@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   BarChart3,
@@ -7,12 +7,16 @@ import {
   Building2,
   CalendarClock,
   CalendarOff,
+  ChevronRight,
   Clock,
+  Command,
   FileSpreadsheet,
   LayoutDashboard,
   LogOut,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Settings,
   Sun,
@@ -25,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/authStore";
 import { useThemeStore } from "@/stores/themeStore";
 import { Select } from "@/components/ui/primitives";
+import { LivePulse } from "@/components/ui/LivePulse";
 
 const NAV_ITEMS = [
   { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
@@ -42,12 +47,44 @@ const NAV_ITEMS = [
 
 export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [collapsed, setCollapsed] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState("");
+  const location = useLocation();
   const navigate = useNavigate();
   const { user, memberships, activeOrganizationId, setActiveOrganizationId, logout } = useAuthStore();
   const { theme, toggleTheme } = useThemeStore();
 
-  const { data: unreadData } = useQuery({
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setCmdOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const currentNav = useMemo(
+    () =>
+      NAV_ITEMS.find((item) =>
+        item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)
+      ) ?? NAV_ITEMS[0],
+    [location.pathname]
+  );
+
+  const filteredCmdItems = useMemo(
+    () =>
+      NAV_ITEMS.filter((item) =>
+        item.label.toLowerCase().includes(cmdQuery.trim().toLowerCase())
+      ),
+    [cmdQuery]
+  );
+
+  const { data: unreadCount } = useQuery({
     queryKey: ["notifications-unread-count", activeOrganizationId],
     queryFn: async () => {
       const res = await api.get("/notifications", { params: { unread_only: true, page_size: 1 } });
@@ -71,69 +108,109 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      {/* Mobile backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
+      {/* Command-First Collapsible Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-border bg-card transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex flex-col border-r border-border bg-card transition-all duration-200 lg:static lg:translate-x-0",
+          collapsed ? "lg:w-[70px]" : "w-64",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-border px-5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
+        <div className="flex h-14 items-center justify-between border-b border-border px-4">
+          <div className="flex items-center gap-2.5 overflow-hidden">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground primary-glow">
               WP
             </div>
-            <span className="text-lg font-semibold tracking-tight">WorkPulse</span>
+            {!collapsed && (
+              <span className="truncate text-sm font-semibold tracking-tight">WorkPulse</span>
+            )}
           </div>
+          <button
+            className="hidden rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="h-4 w-4" />
+            ) : (
+              <PanelLeftClose className="h-4 w-4" />
+            )}
+          </button>
           <button
             className="lg:hidden"
             onClick={() => setMobileOpen(false)}
             aria-label="Close sidebar"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+        {/* Quick Command Hint */}
+        {!collapsed && (
+          <div className="px-3 pt-3">
+            <button
+              onClick={() => setCmdOpen(true)}
+              className="flex w-full items-center justify-between rounded-lg border border-border bg-background/70 px-3 py-1.5 text-xs text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+            >
+              <span className="flex items-center gap-2">
+                <Search className="h-3.5 w-3.5" /> Quick jump...
+              </span>
+              <kbd className="inline-flex items-center gap-0.5 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                <Command className="h-2.5 w-2.5" />K
+              </kbd>
+            </button>
+          </div>
+        )}
+
+        <nav className="flex-1 space-y-0.5 overflow-y-auto p-2.5">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
+              title={collapsed ? label : undefined}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition",
+                  collapsed && "justify-center px-2",
                   isActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "bg-primary/15 text-primary-hover"
+                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                 )
               }
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span>{label}</span>
+              {!collapsed && <span className="truncate">{label}</span>}
             </NavLink>
           ))}
         </nav>
 
-        <div className="border-t border-border p-3">
-          <div className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2">
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium">{user?.full_name || "User"}</p>
-              <p className="truncate text-[11px] text-muted-foreground">{user?.email}</p>
-            </div>
+        <div className="border-t border-border p-2.5">
+          <div
+            className={cn(
+              "flex items-center justify-between rounded-lg bg-muted/50 px-2.5 py-2",
+              collapsed && "justify-center"
+            )}
+          >
+            {!collapsed && (
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium">{user?.full_name || "User"}</p>
+                <p className="truncate text-[11px] text-muted-foreground">{user?.email}</p>
+              </div>
+            )}
             <button
               onClick={handleLogout}
               title="Sign out"
-              className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+              aria-label="Sign out"
+              className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-danger"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -143,33 +220,25 @@ export function AppShell() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-border bg-card/80 px-4 backdrop-blur-md lg:px-6">
+        {/* Sticky Frosted-Glass Top Bar with Breadcrumbs */}
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-border bg-card/75 px-4 backdrop-blur-md lg:px-6">
           <div className="flex items-center gap-3">
             <button
-              className="rounded-lg p-2 hover:bg-muted lg:hidden"
+              className="rounded-lg p-1.5 hover:bg-muted lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
 
-            <div className="relative hidden sm:block">
-              <Search className="absolute top-2.5 left-3 h-4 w-4 text-muted-foreground" />
-              <input
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && searchQuery.trim()) {
-                    navigate(`/employees?search=${encodeURIComponent(searchQuery.trim())}`);
-                  }
-                }}
-                placeholder="Search employees..."
-                className="w-64 rounded-lg border border-border bg-background py-1.5 pr-3 pl-9 text-sm outline-none focus:border-primary"
-              />
-            </div>
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs">
+              <span className="text-muted-foreground">WorkPulse</span>
+              <ChevronRight className="h-3.5 w-3.5 text-subtle" />
+              <span className="font-medium text-foreground">{currentNav.label}</span>
+            </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {memberships.length > 0 && (
               <Select
                 aria-label="Organization selector"
@@ -187,23 +256,24 @@ export function AppShell() {
 
             <button
               onClick={() => navigate("/notifications")}
-              className="relative rounded-lg border border-border p-2 hover:bg-muted"
+              className="relative flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs hover:bg-muted"
               aria-label="Notifications"
             >
-              <Bell className="h-4 w-4" />
-              {(unreadData ?? 0) > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                  {unreadData}
-                </span>
+              <Bell className="h-3.5 w-3.5" />
+              {(unreadCount ?? 0) > 0 && (
+                <>
+                  <LivePulse active />
+                  <span className="font-mono text-[11px] tabular-nums">{unreadCount}</span>
+                </>
               )}
             </button>
 
             <button
               onClick={toggleTheme}
-              className="rounded-lg border border-border p-2 hover:bg-muted"
+              className="rounded-lg border border-border bg-card p-2 hover:bg-muted"
               aria-label="Toggle theme"
             >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
           </div>
         </header>
@@ -212,6 +282,44 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+
+      {/* Cmd+K Command Palette Modal */}
+      {cmdOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-24">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setCmdOpen(false)} />
+          <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+            <div className="flex items-center border-b border-border px-4">
+              <Search className="h-4 w-4 text-muted-foreground" />
+              <input
+                autoFocus
+                value={cmdQuery}
+                onChange={(e) => setCmdQuery(e.target.value)}
+                placeholder="Jump to module..."
+                className="w-full bg-transparent px-3 py-3 text-sm text-foreground placeholder:text-subtle outline-none"
+              />
+              <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                ESC
+              </kbd>
+            </div>
+            <div className="max-h-72 overflow-y-auto p-2">
+              {filteredCmdItems.map(({ to, label, icon: Icon }) => (
+                <button
+                  key={to}
+                  onClick={() => {
+                    navigate(to);
+                    setCmdOpen(false);
+                    setCmdQuery("");
+                  }}
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

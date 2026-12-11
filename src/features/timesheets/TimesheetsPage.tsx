@@ -4,7 +4,17 @@ import { Download } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
-import { Badge, Button, Card, EmptyState, Input, Skeleton } from "@/components/ui/primitives";
+import { Badge, Button, Input } from "@/components/ui/primitives";
+import { DataTable, type Column } from "@/components/ui/DataTable";
+
+interface TimesheetRow {
+  id: string;
+  start_date: string;
+  end_date: string;
+  total_regular_minutes: number;
+  total_overtime_minutes: number;
+  status: string;
+}
 
 export function TimesheetsPage() {
   const queryClient = useQueryClient();
@@ -12,7 +22,7 @@ export function TimesheetsPage() {
   const orgId = useAuthStore((s) => s.activeOrganizationId);
   const [refDate, setRefDate] = useState(new Date().toISOString().slice(0, 10));
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["timesheets", orgId],
     queryFn: async () => (await api.get("/timesheets")).data,
     enabled: Boolean(orgId),
@@ -55,14 +65,88 @@ export function TimesheetsPage() {
     }
   };
 
-  const items = data?.items ?? [];
+  const columns: Column<TimesheetRow>[] = [
+    {
+      key: "period",
+      header: "Period",
+      render: (ts) => (
+        <span className="font-mono font-medium tabular-nums">
+          {ts.start_date} → {ts.end_date}
+        </span>
+      ),
+    },
+    {
+      key: "regular",
+      header: "Regular",
+      render: (ts) => (
+        <span className="font-mono tabular-nums">
+          {(ts.total_regular_minutes / 60).toFixed(2)}h
+        </span>
+      ),
+    },
+    {
+      key: "overtime",
+      header: "Overtime",
+      render: (ts) => (
+        <span className="font-mono tabular-nums">
+          {(ts.total_overtime_minutes / 60).toFixed(2)}h
+        </span>
+      ),
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (ts) => (
+        <Badge
+          variant={
+            ts.status === "approved" || ts.status === "locked"
+              ? "success"
+              : ts.status === "rejected"
+                ? "danger"
+                : "warning"
+          }
+        >
+          {ts.status}
+        </Badge>
+      ),
+    },
+    {
+      key: "actions",
+      header: "Actions",
+      render: (ts) => (
+        <div className="flex flex-wrap gap-2">
+          {ts.status === "draft" && (
+            <Button variant="outline" onClick={() => actionMut.mutate({ id: ts.id, action: "submit" })}>
+              Submit
+            </Button>
+          )}
+          {ts.status === "submitted" && (
+            <Button variant="primary" onClick={() => actionMut.mutate({ id: ts.id, action: "approve" })}>
+              Approve
+            </Button>
+          )}
+          {ts.status === "approved" && (
+            <Button variant="secondary" onClick={() => actionMut.mutate({ id: ts.id, action: "lock" })}>
+              Lock
+            </Button>
+          )}
+          <Button variant="ghost" onClick={() => downloadExport(ts.id, "excel")}>
+            <Download className="h-3.5 w-3.5" /> XLSX
+          </Button>
+          <Button variant="ghost" onClick={() => downloadExport(ts.id, "pdf")}>
+            <Download className="h-3.5 w-3.5" /> PDF
+          </Button>
+        </div>
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold">Timesheets</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Timesheets</h1>
+          <p className="text-xs text-muted-foreground">
             Generate, submit, approve, lock, and export verified timesheets.
           </p>
         </div>
@@ -80,91 +164,17 @@ export function TimesheetsPage() {
         </div>
       </div>
 
-      <Card className="overflow-hidden">
-        {isLoading ? (
-          <div className="space-y-3 p-6">
-            <Skeleton className="h-12" />
-            <Skeleton className="h-12" />
-          </div>
-        ) : items.length === 0 ? (
-          <div className="p-6">
-            <EmptyState
-              title="No timesheets yet"
-              description="Generate a weekly timesheet from your verified attendance logs."
-            />
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-3">Period</th>
-                  <th className="px-4 py-3">Regular</th>
-                  <th className="px-4 py-3">Overtime</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {items.map((ts: any) => (
-                  <tr key={ts.id}>
-                    <td className="px-4 py-3 font-medium">
-                      {ts.start_date} → {ts.end_date}
-                    </td>
-                    <td className="px-4 py-3">{(ts.total_regular_minutes / 60).toFixed(2)}h</td>
-                    <td className="px-4 py-3">{(ts.total_overtime_minutes / 60).toFixed(2)}h</td>
-                    <td className="px-4 py-3">
-                      <Badge
-                        variant={
-                          ts.status === "approved" || ts.status === "locked"
-                            ? "success"
-                            : ts.status === "rejected"
-                              ? "danger"
-                              : "warning"
-                        }
-                      >
-                        {ts.status}
-                      </Badge>
-                    </td>
-                    <td className="flex flex-wrap gap-2 px-4 py-3">
-                      {ts.status === "draft" && (
-                        <Button
-                          variant="outline"
-                          onClick={() => actionMut.mutate({ id: ts.id, action: "submit" })}
-                        >
-                          Submit
-                        </Button>
-                      )}
-                      {ts.status === "submitted" && (
-                        <Button
-                          variant="primary"
-                          onClick={() => actionMut.mutate({ id: ts.id, action: "approve" })}
-                        >
-                          Approve
-                        </Button>
-                      )}
-                      {ts.status === "approved" && (
-                        <Button
-                          variant="secondary"
-                          onClick={() => actionMut.mutate({ id: ts.id, action: "lock" })}
-                        >
-                          Lock
-                        </Button>
-                      )}
-                      <Button variant="ghost" onClick={() => downloadExport(ts.id, "excel")}>
-                        <Download className="h-3.5 w-3.5" /> XLSX
-                      </Button>
-                      <Button variant="ghost" onClick={() => downloadExport(ts.id, "pdf")}>
-                        <Download className="h-3.5 w-3.5" /> PDF
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+      <DataTable
+        columns={columns}
+        data={data?.items ?? []}
+        rowKey={(ts) => ts.id}
+        isLoading={isLoading}
+        isError={isError}
+        errorMessage={getApiErrorMessage(error, "Could not load timesheets.")}
+        onRetry={() => refetch()}
+        emptyTitle="No timesheets yet"
+        emptyDescription="Generate a weekly timesheet from your verified attendance logs."
+      />
     </div>
   );
 }

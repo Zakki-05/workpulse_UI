@@ -47,46 +47,54 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 obsidian-radial-glow">
       <Card className="w-full max-w-md p-8">
-        <h1 className="text-xl font-semibold">Create your WorkPulse workspace</h1>
+        <h1 className="text-lg font-semibold tracking-tight">Create your WorkPulse workspace</h1>
         <p className="mt-1 text-xs text-muted-foreground">
           Set up your organization and administrator account.
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium">Full Name</label>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Full Name</label>
             <Input placeholder="Jane Doe" {...register("full_name")} />
             {errors.full_name && (
-              <p className="mt-1 text-xs text-red-500">{errors.full_name.message}</p>
+              <p className="mt-1 text-xs text-danger">{errors.full_name.message}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium">Work Email</label>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Work Email</label>
             <Input type="email" placeholder="jane@acme.com" {...register("email")} />
-            {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
+            {errors.email && <p className="mt-1 text-xs text-danger">{errors.email.message}</p>}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium">Password</label>
-            <Input type="password" placeholder="Min 8 chars, upper, lower, digit" {...register("password")} />
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Password</label>
+            <Input
+              type="password"
+              placeholder="Min 8 chars, upper, lower, digit"
+              {...register("password")}
+            />
             {errors.password && (
-              <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
+              <p className="mt-1 text-xs text-danger">{errors.password.message}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium">Organization Name</label>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+              Organization Name
+            </label>
             <Input placeholder="Acme Corp" {...register("organization_name")} />
             {errors.organization_name && (
-              <p className="mt-1 text-xs text-red-500">{errors.organization_name.message}</p>
+              <p className="mt-1 text-xs text-danger">{errors.organization_name.message}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium">Organization Timezone</label>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+              Organization Timezone
+            </label>
             <Input {...register("organization_timezone")} />
           </div>
 
@@ -97,7 +105,7 @@ export function RegisterPage() {
 
         <p className="mt-5 text-center text-xs text-muted-foreground">
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-primary hover:underline">
+          <Link to="/login" className="font-medium text-primary-hover hover:underline">
             Sign in
           </Link>
         </p>

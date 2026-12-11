@@ -1,14 +1,20 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "danger" | "ghost";
 
 const buttonStyles: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-primary-foreground hover:opacity-90 shadow-xs",
-  secondary: "bg-muted text-foreground hover:bg-muted/80",
-  outline: "border border-border bg-card text-foreground hover:bg-muted/60",
-  danger: "bg-red-600 text-white hover:bg-red-700",
-  ghost: "text-foreground hover:bg-muted/60",
+  primary:
+    "bg-primary text-primary-foreground hover:bg-primary-hover primary-glow focus-visible:ring-2 focus-visible:ring-primary/50",
+  secondary:
+    "bg-muted text-foreground hover:bg-muted/80 border border-border",
+  outline:
+    "border border-border bg-card text-foreground hover:bg-muted/60",
+  danger:
+    "bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25",
+  ghost:
+    "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
 };
 
 export function Button({
@@ -19,7 +25,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-medium transition outline-none disabled:cursor-not-allowed disabled:opacity-50",
         buttonStyles[variant],
         className
       )}
@@ -28,9 +34,23 @@ export function Button({
   );
 }
 
-export function Card({ className, children }: { className?: string; children: ReactNode }) {
+export function Card({
+  className,
+  interactive = false,
+  children,
+}: {
+  className?: string;
+  interactive?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className={cn("rounded-xl border border-border bg-card text-card-foreground shadow-xs", className)}>
+    <div
+      className={cn(
+        "rounded-xl border border-border bg-card text-card-foreground",
+        interactive && "bento-card",
+        className
+      )}
+    >
       {children}
     </div>
   );
@@ -40,7 +60,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   return (
     <input
       className={cn(
-        "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20",
+        "w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground placeholder:text-subtle outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20",
         className
       )}
       {...props}
@@ -52,7 +72,7 @@ export function Select({ className, children, ...props }: SelectHTMLAttributes<H
   return (
     <select
       className={cn(
-        "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20",
+        "w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20",
         className
       )}
       {...props}
@@ -64,11 +84,11 @@ export function Select({ className, children, ...props }: SelectHTMLAttributes<H
 
 type BadgeVariant = "default" | "success" | "warning" | "danger" | "info";
 const badgeStyles: Record<BadgeVariant, string> = {
-  default: "bg-muted text-muted-foreground",
-  success: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  warning: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  danger: "bg-red-500/15 text-red-700 dark:text-red-400",
-  info: "bg-blue-500/15 text-blue-700 dark:text-blue-400",
+  default: "bg-muted text-muted-foreground border border-border",
+  success: "bg-pulse/15 text-pulse border border-pulse/25",
+  warning: "bg-warning/15 text-warning border border-warning/25",
+  danger: "bg-danger/15 text-danger border border-danger/25",
+  info: "bg-primary/15 text-primary-hover border border-primary/25",
 };
 
 export function Badge({
@@ -83,7 +103,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize",
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize",
         badgeStyles[variant],
         className
       )}
@@ -94,14 +114,54 @@ export function Badge({
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-lg bg-muted", className)} />;
+  return <div className={cn("animate-pulse rounded-lg bg-muted/80", className)} />;
 }
 
-export function EmptyState({ title, description }: { title: string; description: string }) {
+export function SkeletonLoader({ rows = 4 }: { rows?: number }) {
+  return (
+    <div className="space-y-3 p-5">
+      {Array.from({ length: rows }).map((_, i) => (
+        <Skeleton key={i} className="h-10 w-full" />
+      ))}
+    </div>
+  );
+}
+
+export function EmptyState({
+  title,
+  description,
+  action,
+}: {
+  title: string;
+  description: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border p-10 text-center">
       <p className="text-sm font-medium text-foreground">{title}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+      <p className="mt-1 max-w-sm text-xs text-muted-foreground">{description}</p>
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  );
+}
+
+export function ErrorState({
+  message = "Failed to load data.",
+  onRetry,
+}: {
+  message?: string;
+  onRetry?: () => void;
+}) {
+  return (
+    <div className="flex flex-col items-center justify-center rounded-xl border border-danger/30 bg-danger/5 p-8 text-center">
+      <AlertTriangle className="h-6 w-6 text-danger" />
+      <p className="mt-2 text-sm font-medium text-foreground">Unable to load view</p>
+      <p className="mt-1 text-xs text-muted-foreground">{message}</p>
+      {onRetry && (
+        <Button variant="outline" className="mt-4" onClick={onRetry}>
+          <RefreshCw className="h-3.5 w-3.5" /> Retry
+        </Button>
+      )}
     </div>
   );
 }

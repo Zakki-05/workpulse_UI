@@ -5,12 +5,23 @@ import { Plus, Upload } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
-import { Badge, Button, Card, EmptyState, Input, Skeleton } from "@/components/ui/primitives";
+import { Badge, Button, Input } from "@/components/ui/primitives";
+import { DataTable, type Column } from "@/components/ui/DataTable";
+import { Drawer } from "@/components/ui/Drawer";
+
+interface EmployeeRow {
+  id: string;
+  employee_code: string;
+  full_name: string;
+  email: string;
+  designation: string | null;
+  employment_status: string;
+}
 
 export function EmployeesPage() {
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [showAdd, setShowAdd] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [designation, setDesignation] = useState("");
@@ -18,7 +29,7 @@ export function EmployeesPage() {
   const pushToast = useToastStore((s) => s.push);
   const orgId = useAuthStore((s) => s.activeOrganizationId);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["employees", orgId, search],
     queryFn: async () =>
       (await api.get("/employees", { params: { search: search || undefined, page_size: 50 } })).data,
@@ -32,7 +43,7 @@ export function EmployeesPage() {
       setFullName("");
       setEmail("");
       setDesignation("");
-      setShowAdd(false);
+      setDrawerOpen(false);
       queryClient.invalidateQueries({ queryKey: ["employees"] });
     },
     onError: (err) => pushToast(getApiErrorMessage(err), "error"),
@@ -52,14 +63,44 @@ export function EmployeesPage() {
     }
   };
 
-  const items = data?.items ?? [];
+  const columns: Column<EmployeeRow>[] = [
+    {
+      key: "code",
+      header: "Code",
+      render: (e) => <span className="font-mono text-xs text-muted-foreground">{e.employee_code}</span>,
+    },
+    {
+      key: "name",
+      header: "Name",
+      render: (e) => <span className="font-medium">{e.full_name}</span>,
+    },
+    {
+      key: "email",
+      header: "Email",
+      render: (e) => <span className="text-muted-foreground">{e.email}</span>,
+    },
+    {
+      key: "designation",
+      header: "Designation",
+      render: (e) => <span>{e.designation || "—"}</span>,
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (e) => (
+        <Badge variant={e.employment_status === "active" ? "success" : "default"}>
+          {e.employment_status}
+        </Badge>
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold">Employees</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Employees</h1>
+          <p className="text-xs text-muted-foreground">
             Manage organization directory, roles, and bulk CSV imports.
           </p>
         </div>
@@ -71,8 +112,8 @@ export function EmployeesPage() {
             onChange={(e) => setSearch(e.target.value)}
             className="w-56"
           />
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-muted">
-            <Upload className="h-4 w-4" /> CSV Import
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-[13px] font-medium hover:bg-muted">
+            <Upload className="h-3.5 w-3.5" /> CSV Import
             <input
               type="file"
               accept=".csv"
@@ -80,83 +121,68 @@ export function EmployeesPage() {
               onChange={(e) => e.target.files?.[0] && handleCsvUpload(e.target.files[0])}
             />
           </label>
-          <Button onClick={() => setShowAdd((s) => !s)}>
-            <Plus className="h-4 w-4" /> Add Employee
+          <Button onClick={() => setDrawerOpen(true)}>
+            <Plus className="h-3.5 w-3.5" /> Add Employee
           </Button>
         </div>
       </div>
 
-      {showAdd && (
-        <Card className="p-5">
-          <h2 className="mb-3 text-sm font-semibold">New Employee</h2>
-          <div className="grid gap-3 sm:grid-cols-4">
-            <Input
-              placeholder="Full Name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-            />
+      <DataTable
+        columns={columns}
+        data={data?.items ?? []}
+        rowKey={(e) => e.id}
+        isLoading={isLoading}
+        isError={isError}
+        errorMessage={getApiErrorMessage(error, "Could not load employees.")}
+        onRetry={() => refetch()}
+        emptyTitle="No employees found"
+        emptyDescription="Add an employee or import a CSV file to populate your directory."
+        emptyAction={
+          <Button onClick={() => setDrawerOpen(true)}>
+            <Plus className="h-3.5 w-3.5" /> Add First Employee
+          </Button>
+        }
+      />
+
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        title="Add Employee"
+        description="Create a new employee profile in your organization."
+      >
+        <div className="space-y-4">
+          <div>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Full Name</label>
+            <Input placeholder="Jane Doe" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
             <Input
               type="email"
-              placeholder="Email"
+              placeholder="jane@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+              Designation
+            </label>
             <Input
-              placeholder="Designation"
+              placeholder="Software Engineer"
               value={designation}
               onChange={(e) => setDesignation(e.target.value)}
             />
-            <Button onClick={() => addMut.mutate()} disabled={addMut.isPending}>
-              Save Employee
-            </Button>
           </div>
-        </Card>
-      )}
-
-      <Card className="overflow-hidden">
-        {isLoading ? (
-          <div className="space-y-3 p-6">
-            <Skeleton className="h-12" />
-            <Skeleton className="h-12" />
-          </div>
-        ) : items.length === 0 ? (
-          <div className="p-6">
-            <EmptyState
-              title="No employees found"
-              description="Add an employee or import a CSV file to populate your directory."
-            />
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-3">Code</th>
-                  <th className="px-4 py-3">Name</th>
-                  <th className="px-4 py-3">Email</th>
-                  <th className="px-4 py-3">Designation</th>
-                  <th className="px-4 py-3">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {items.map((emp: any) => (
-                  <tr key={emp.id} className="hover:bg-muted/30">
-                    <td className="px-4 py-3 font-mono text-xs">{emp.employee_code}</td>
-                    <td className="px-4 py-3 font-medium">{emp.full_name}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{emp.email}</td>
-                    <td className="px-4 py-3">{emp.designation || "—"}</td>
-                    <td className="px-4 py-3">
-                      <Badge variant={emp.employment_status === "active" ? "success" : "default"}>
-                        {emp.employment_status}
-                      </Badge>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+          <Button
+            className="w-full"
+            onClick={() => addMut.mutate()}
+            disabled={addMut.isPending || !fullName.trim() || !email.trim()}
+          >
+            {addMut.isPending ? "Saving..." : "Save Employee"}
+          </Button>
+        </div>
+      </Drawer>
     </div>
   );
 }

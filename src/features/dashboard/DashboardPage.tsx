@@ -5,7 +5,9 @@ import { CheckCircle2, Clock, Coffee, Play, Square, Users } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
-import { Badge, Button, Card, Skeleton } from "@/components/ui/primitives";
+import { Badge, Button, Card, EmptyState, ErrorState, Skeleton } from "@/components/ui/primitives";
+import { StatCard } from "@/components/ui/StatCard";
+import { LivePulse } from "@/components/ui/LivePulse";
 import type { DashboardAnalytics } from "@/types/api";
 
 function formatDuration(totalSeconds: number): string {
@@ -20,7 +22,13 @@ export function DashboardPage() {
   const pushToast = useToastStore((s) => s.push);
   const { user, activeOrganizationId } = useAuthStore();
 
-  const { data: dashboard, isLoading: dashLoading } = useQuery<DashboardAnalytics>({
+  const {
+    data: dashboard,
+    isLoading: dashLoading,
+    isError: dashError,
+    error: dashErrObj,
+    refetch: refetchDash,
+  } = useQuery<DashboardAnalytics>({
     queryKey: ["reports-dashboard", activeOrganizationId],
     queryFn: async () => (await api.get("/reports/dashboard")).data,
     enabled: Boolean(activeOrganizationId),
@@ -96,16 +104,23 @@ export function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
             Welcome back, {user?.full_name?.split(" ")[0] || "Team"}
           </h1>
-          <p className="text-sm text-muted-foreground">{todayFormatted}</p>
+          <p className="text-xs text-muted-foreground">{todayFormatted}</p>
         </div>
 
-        <Card className="flex flex-wrap items-center gap-4 px-4 py-3">
+        <Card interactive className="flex flex-wrap items-center gap-4 px-4 py-3">
           <div>
-            <p className="text-[11px] font-medium uppercase text-muted-foreground">Live Timer</p>
-            <p className="font-mono text-xl font-semibold">{formatDuration(elapsedWork)}</p>
+            <div className="flex items-center gap-2">
+              <LivePulse active={Boolean(todayData?.is_clocked_in && !todayData?.is_on_break)} />
+              <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                Live Session
+              </p>
+            </div>
+            <p className="mt-0.5 font-mono text-xl font-semibold tabular-nums">
+              {formatDuration(elapsedWork)}
+            </p>
           </div>
           <Badge variant={todayData?.is_clocked_in ? "success" : "default"}>
             {todayData?.is_on_break
@@ -117,7 +132,7 @@ export function DashboardPage() {
           <div className="flex items-center gap-2">
             {!todayData?.is_clocked_in ? (
               <Button onClick={() => clockInMut.mutate()} disabled={clockInMut.isPending}>
-                <Play className="h-4 w-4" /> Clock In
+                <Play className="h-3.5 w-3.5" /> Clock In
               </Button>
             ) : (
               <>
@@ -127,7 +142,7 @@ export function DashboardPage() {
                     onClick={() => breakStartMut.mutate()}
                     disabled={breakStartMut.isPending}
                   >
-                    <Coffee className="h-4 w-4" /> Break
+                    <Coffee className="h-3.5 w-3.5" /> Break
                   </Button>
                 ) : (
                   <Button
@@ -143,7 +158,7 @@ export function DashboardPage() {
                   onClick={() => clockOutMut.mutate()}
                   disabled={clockOutMut.isPending}
                 >
-                  <Square className="h-4 w-4" /> Clock Out
+                  <Square className="h-3.5 w-3.5" /> Clock Out
                 </Button>
               </>
             )}
@@ -151,99 +166,95 @@ export function DashboardPage() {
         </Card>
       </div>
 
-      {/* Summary KPI Cards */}
       {dashLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-28" />
           ))}
         </div>
+      ) : dashError ? (
+        <ErrorState
+          message={getApiErrorMessage(dashErrObj, "Could not load dashboard metrics.")}
+          onRetry={() => refetchDash()}
+        />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-xs font-medium">Total Employees</span>
-              <Users className="h-4 w-4" />
-            </div>
-            <p className="mt-2 text-2xl font-bold">{dashboard?.total_employees ?? 0}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {dashboard?.currently_working ?? 0} currently clocked in
-            </p>
-          </Card>
-
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-xs font-medium">Present Today</span>
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-            </div>
-            <p className="mt-2 text-2xl font-bold">{dashboard?.present_today ?? 0}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {dashboard?.late_today ?? 0} late · {dashboard?.absent_today ?? 0} absent
-            </p>
-          </Card>
-
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-xs font-medium">Avg Work Hours</span>
-              <Clock className="h-4 w-4 text-primary" />
-            </div>
-            <p className="mt-2 text-2xl font-bold">{dashboard?.average_work_hours ?? 0}h</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {dashboard?.total_overtime_hours ?? 0}h total overtime (7d)
-            </p>
-          </Card>
-
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-xs font-medium">Pending Approvals</span>
-              <Badge variant="warning">Action</Badge>
-            </div>
-            <p className="mt-2 text-2xl font-bold">
-              {(dashboard?.pending_leave_requests ?? 0) + (dashboard?.pending_timesheets ?? 0)}
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {dashboard?.pending_leave_requests ?? 0} leaves · {dashboard?.pending_timesheets ?? 0}{" "}
-              timesheets
-            </p>
-          </Card>
+          <StatCard
+            label="Total Employees"
+            value={dashboard?.total_employees ?? 0}
+            subtitle={`${dashboard?.currently_working ?? 0} currently clocked in`}
+            icon={<Users className="h-4 w-4" />}
+            pulse={(dashboard?.currently_working ?? 0) > 0}
+          />
+          <StatCard
+            label="Present Today"
+            value={dashboard?.present_today ?? 0}
+            subtitle={`${dashboard?.late_today ?? 0} late · ${dashboard?.absent_today ?? 0} absent`}
+            icon={<CheckCircle2 className="h-4 w-4 text-pulse" />}
+          />
+          <StatCard
+            label="Avg Work Hours"
+            value={`${dashboard?.average_work_hours ?? 0}h`}
+            subtitle={`${dashboard?.total_overtime_hours ?? 0}h total overtime (7d)`}
+            icon={<Clock className="h-4 w-4 text-primary-hover" />}
+          />
+          <StatCard
+            label="Pending Approvals"
+            value={(dashboard?.pending_leave_requests ?? 0) + (dashboard?.pending_timesheets ?? 0)}
+            subtitle={`${dashboard?.pending_leave_requests ?? 0} leaves · ${dashboard?.pending_timesheets ?? 0} timesheets`}
+            icon={<Badge variant="warning">Queue</Badge>}
+          />
         </div>
       )}
 
-      {/* Charts & Department Breakdown */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="p-5 lg:col-span-2">
-          <h2 className="mb-4 text-sm font-semibold">7-Day Attendance Trend</h2>
+      {/* Bento Grid Analytics */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Card interactive className="p-5 lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-sm font-semibold tracking-tight">7-Day Attendance Trend</h2>
+            <span className="font-mono text-[11px] text-muted-foreground">UTC+ORG</span>
+          </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dashboard?.weekly_trend ?? []}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="work_date" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar dataKey="present_count" name="Present" fill="#4f46e5" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="late_count" name="Late" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--wp-border-hairline)" />
+                <XAxis dataKey="work_date" tick={{ fontSize: 11, fill: "var(--wp-text-secondary)" }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--wp-text-secondary)" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "var(--wp-bg-surface)",
+                    borderColor: "var(--wp-border-hairline)",
+                    borderRadius: "8px",
+                    fontSize: "12px",
+                  }}
+                />
+                <Bar dataKey="present_count" name="Present" fill="var(--wp-accent)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="late_count" name="Late" fill="var(--wp-warning)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
-        <Card className="p-5">
-          <h2 className="mb-4 text-sm font-semibold">Department Attendance</h2>
+        <Card interactive className="p-5">
+          <h2 className="mb-4 text-sm font-semibold tracking-tight">Department Attendance</h2>
           <div className="space-y-3">
             {(dashboard?.department_breakdown ?? []).length === 0 ? (
-              <p className="text-xs text-muted-foreground">No departments configured yet.</p>
+              <EmptyState
+                title="No departments yet"
+                description="Create departments to view live attendance distribution."
+              />
             ) : (
               dashboard?.department_breakdown.map((d) => (
-                <div key={d.department_name} className="space-y-1">
+                <div key={d.department_name} className="space-y-1.5">
                   <div className="flex justify-between text-xs">
                     <span className="font-medium">{d.department_name}</span>
-                    <span className="text-muted-foreground">
+                    <span className="font-mono tabular-nums text-muted-foreground">
                       {d.present_count}/{d.total_employees}
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-full bg-primary"
+                      className="h-full bg-pulse transition-all"
                       style={{
                         width: `${d.total_employees ? Math.round((d.present_count / d.total_employees) * 100) : 0}%`,
                       }}

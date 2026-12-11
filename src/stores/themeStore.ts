@@ -18,7 +18,7 @@ export function applyThemeClass(theme: Theme) {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
-      theme: "light",
+      theme: "dark",
       setTheme: (theme) => {
         applyThemeClass(theme);
         set({ theme });
