@@ -124,10 +124,17 @@ export function AppShell() {
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="flex h-14 items-center justify-between border-b border-border px-4">
+        <div
+          className={cn(
+            "flex border-b border-border transition-all",
+            collapsed
+              ? "flex-col items-center gap-2 px-2 py-3"
+              : "h-14 items-center justify-between px-4"
+          )}
+        >
           <WorkPulseLogo size="sm" showWordmark={!collapsed} />
           <button
-            className="hidden rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"
+            className="hidden rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >

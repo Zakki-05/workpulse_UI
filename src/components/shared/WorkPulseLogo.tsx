@@ -50,7 +50,8 @@ export function WorkPulseLogo({
           viewBox="0 0 120 96"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="relative h-full w-full overflow-visible"
+          shapeRendering="geometricPrecision"
+          className="relative h-full w-full shrink-0 overflow-visible"
           aria-label="WorkPulse Logo"
         >
           <defs>
