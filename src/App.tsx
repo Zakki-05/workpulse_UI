@@ -5,6 +5,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { ToastViewport } from "@/components/shared/ToastProvider";
 import { LoginPage } from "@/features/auth/LoginPage";
 import { RegisterPage } from "@/features/auth/RegisterPage";
+import { LandingPage } from "@/features/landing/LandingPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { AttendancePage } from "@/features/attendance/AttendancePage";
 import { TimeTrackingPage } from "@/features/time-tracking/TimeTrackingPage";
@@ -25,6 +26,14 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+function HomeOrLanding() {
+  const accessToken = useAuthStore((s) => s.accessToken);
+  if (!accessToken) {
+    return <LandingPage />;
+  }
+  return <AppShell />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -32,25 +41,18 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <AppShell />
-            </ProtectedRoute>
-          }
-        >
+        <Route path="/" element={<HomeOrLanding />}>
           <Route index element={<DashboardPage />} />
-          <Route path="attendance" element={<AttendancePage />} />
-          <Route path="time-tracking" element={<TimeTrackingPage />} />
-          <Route path="timesheets" element={<TimesheetsPage />} />
-          <Route path="employees" element={<EmployeesPage />} />
-          <Route path="departments" element={<DepartmentsPage />} />
-          <Route path="shifts" element={<ShiftsPage />} />
-          <Route path="leaves" element={<LeavesPage />} />
-          <Route path="reports" element={<ReportsPage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="settings" element={<SettingsPage />} />
+          <Route path="attendance" element={<ProtectedRoute><AttendancePage /></ProtectedRoute>} />
+          <Route path="time-tracking" element={<ProtectedRoute><TimeTrackingPage /></ProtectedRoute>} />
+          <Route path="timesheets" element={<ProtectedRoute><TimesheetsPage /></ProtectedRoute>} />
+          <Route path="employees" element={<ProtectedRoute><EmployeesPage /></ProtectedRoute>} />
+          <Route path="departments" element={<ProtectedRoute><DepartmentsPage /></ProtectedRoute>} />
+          <Route path="shifts" element={<ProtectedRoute><ShiftsPage /></ProtectedRoute>} />
+          <Route path="leaves" element={<ProtectedRoute><LeavesPage /></ProtectedRoute>} />
+          <Route path="reports" element={<ProtectedRoute><ReportsPage /></ProtectedRoute>} />
+          <Route path="notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
+          <Route path="settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
