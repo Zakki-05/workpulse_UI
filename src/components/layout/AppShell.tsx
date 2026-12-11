@@ -30,6 +30,7 @@ import { useAuthStore } from "@/stores/authStore";
 import { useThemeStore } from "@/stores/themeStore";
 import { Select } from "@/components/ui/primitives";
 import { LivePulse } from "@/components/ui/LivePulse";
+import { WorkPulseLogo } from "@/components/shared/WorkPulseLogo";
 
 const NAV_ITEMS = [
   { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
@@ -124,14 +125,7 @@ export function AppShell() {
         )}
       >
         <div className="flex h-14 items-center justify-between border-b border-border px-4">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground primary-glow">
-              WP
-            </div>
-            {!collapsed && (
-              <span className="truncate text-sm font-semibold tracking-tight">WorkPulse</span>
-            )}
-          </div>
+          <WorkPulseLogo size="sm" showWordmark={!collapsed} />
           <button
             className="hidden rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"
             onClick={() => setCollapsed((c) => !c)}

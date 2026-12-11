@@ -19,6 +19,7 @@ import {
 import { useThemeStore } from "@/stores/themeStore";
 import { Badge, Button, Card } from "@/components/ui/primitives";
 import { LivePulse } from "@/components/ui/LivePulse";
+import { WorkPulseLogo } from "@/components/shared/WorkPulseLogo";
 
 const FEATURES = [
   {
@@ -179,12 +180,7 @@ export function LandingPage() {
       <header className="sticky top-0 z-30 border-b border-border bg-background/75 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground primary-glow">
-                WP
-              </div>
-              <span className="text-sm font-semibold tracking-tight">WorkPulse</span>
-            </div>
+            <WorkPulseLogo size="sm" showWordmark />
 
             <nav className="hidden items-center gap-5 text-xs font-medium text-muted-foreground md:flex">
               <a href="#features" className="hover:text-foreground">Features</a>
@@ -221,6 +217,9 @@ export function LandingPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
         >
+          <div className="mb-5 flex justify-center">
+            <WorkPulseLogo size="lg" />
+          </div>
           <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-3.5 py-1 text-xs font-medium text-muted-foreground">
             <LivePulse active />
             Multi-Tenant Workforce OS · UTC-Accurate &amp; Audit-Ready

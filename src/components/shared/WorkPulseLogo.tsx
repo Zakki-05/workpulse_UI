@@ -1,0 +1,157 @@
+import { useId } from "react";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+
+interface WorkPulseLogoProps {
+  size?: "sm" | "md" | "lg" | "xl";
+  animated?: boolean;
+  showWordmark?: boolean;
+  className?: string;
+}
+
+const SIZE_MAP = {
+  sm: { box: "h-8 w-9", text: "text-sm" },
+  md: { box: "h-10 w-12", text: "text-base" },
+  lg: { box: "h-16 w-20", text: "text-xl" },
+  xl: { box: "h-24 w-28", text: "text-2xl" },
+};
+
+export function WorkPulseLogo({
+  size = "sm",
+  animated = true,
+  showWordmark = false,
+  className,
+}: WorkPulseLogoProps) {
+  const uid = useId().replace(/:/g, "");
+  const leftGrad = `wp-left-${uid}`;
+  const rightGrad = `wp-right-${uid}`;
+  const pulseGrad = `wp-pulse-${uid}`;
+  const glowFilter = `wp-glow-${uid}`;
+  const dims = SIZE_MAP[size];
+
+  return (
+    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+      <motion.div
+        whileHover={animated ? { scale: 1.06 } : undefined}
+        transition={{ type: "spring", stiffness: 320, damping: 20 }}
+        className={cn("relative flex items-center justify-center", dims.box)}
+      >
+        {/* Ambient radial pulse glow behind the center peak */}
+        {animated && (
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.25, 0.65, 0.25], scale: [0.92, 1.08, 0.92] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute inset-1 rounded-full bg-pulse/20 blur-md"
+          />
+        )}
+
+        <svg
+          viewBox="0 0 120 96"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="relative h-full w-full overflow-visible"
+          aria-label="WorkPulse Logo"
+        >
+          <defs>
+            <linearGradient id={leftGrad} x1="8" y1="22" x2="48" y2="86" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#6366F1" />
+              <stop offset="55%" stopColor="#7C3AED" />
+              <stop offset="100%" stopColor="#4F46E5" />
+            </linearGradient>
+
+            <linearGradient id={rightGrad} x1="72" y1="86" x2="112" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#4F46E5" />
+              <stop offset="50%" stopColor="#3B82F6" />
+              <stop offset="100%" stopColor="#22D3EE" />
+            </linearGradient>
+
+            <linearGradient id={pulseGrad} x1="16" y1="54" x2="104" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#818CF8" />
+              <stop offset="48%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#22D3EE" />
+            </linearGradient>
+
+            <filter id={glowFilter} x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Left Geometric W Ribbon */}
+          <motion.path
+            d="M12 24 H27 L34 40 H24 L19 30 H17 L27 52 H18 L12 24 Z"
+            fill={`url(#${leftGrad})`}
+            initial={animated ? { opacity: 0, x: -4 } : undefined}
+            animate={animated ? { opacity: 1, x: 0 } : undefined}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          />
+          <motion.path
+            d="M19 56 H28 L37 76 L43 62 L49 71 L38 88 H33 L19 56 Z"
+            fill={`url(#${leftGrad})`}
+            initial={animated ? { opacity: 0, y: 4 } : undefined}
+            animate={animated ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+          />
+
+          {/* Right Geometric W Ribbon */}
+          <motion.path
+            d="M108 24 H93 L86 40 H96 L101 30 H103 L93 52 H102 L108 24 Z"
+            fill={`url(#${rightGrad})`}
+            initial={animated ? { opacity: 0, x: 4 } : undefined}
+            animate={animated ? { opacity: 1, x: 0 } : undefined}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          />
+          <motion.path
+            d="M101 56 H92 L83 76 L77 62 L71 71 L82 88 H87 L101 56 Z"
+            fill={`url(#${rightGrad})`}
+            initial={animated ? { opacity: 0, y: 4 } : undefined}
+            animate={animated ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+          />
+
+          {/* Base Heartbeat ECG Pulse Wave */}
+          <motion.path
+            d="M18 48 H37 L44 33 L51 58 L60 12 L69 58 L76 33 L83 48 H102"
+            stroke={`url(#${pulseGrad})`}
+            strokeWidth="5.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={animated ? { pathLength: 0, opacity: 0.4 } : undefined}
+            animate={animated ? { pathLength: 1, opacity: 1 } : undefined}
+            transition={{ duration: 0.9, ease: "easeInOut" }}
+          />
+
+          {/* Traveling Live Pulse Energy Spark */}
+          {animated && (
+            <motion.path
+              d="M18 48 H37 L44 33 L51 58 L60 12 L69 58 L76 33 L83 48 H102"
+              stroke="#FAFAFA"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter={`url(#${glowFilter})`}
+              strokeDasharray="24 180"
+              animate={{ strokeDashoffset: [204, 0] }}
+              transition={{
+                duration: 2.2,
+                repeat: Infinity,
+                repeatDelay: 0.6,
+                ease: "easeInOut",
+              }}
+            />
+          )}
+        </svg>
+      </motion.div>
+
+      {showWordmark && (
+        <span className={cn("font-semibold tracking-tight text-foreground", dims.text)}>
+          Work<span className="text-primary-hover">Pulse</span>
+        </span>
+      )}
+    </div>
+  );
+}

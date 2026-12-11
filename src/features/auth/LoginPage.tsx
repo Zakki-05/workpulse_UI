@@ -6,6 +6,7 @@ import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
 import { Button, Card, Input } from "@/components/ui/primitives";
+import { WorkPulseLogo } from "@/components/shared/WorkPulseLogo";
 
 const loginSchema = z.object({
   email: z.string().email("Enter a valid email"),
@@ -49,10 +50,8 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4 obsidian-radial-glow">
       <Card className="w-full max-w-md p-8">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground primary-glow">
-            WP
-          </div>
+        <div className="mb-6 flex items-center gap-3">
+          <WorkPulseLogo size="md" />
           <div>
             <h1 className="text-lg font-semibold tracking-tight">Sign in to WorkPulse</h1>
             <p className="text-xs text-muted-foreground">Workforce &amp; Attendance Management</p>
