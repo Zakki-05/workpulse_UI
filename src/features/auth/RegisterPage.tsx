@@ -54,48 +54,94 @@ export function RegisterPage() {
           Set up your organization and administrator account.
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Full Name</label>
-            <Input placeholder="Jane Doe" {...register("full_name")} />
+            <label htmlFor="reg-full-name" className="mb-1 block text-xs font-medium text-muted-foreground">
+              Full Name
+            </label>
+            <Input
+              id="reg-full-name"
+              autoComplete="name"
+              aria-invalid={Boolean(errors.full_name)}
+              aria-describedby={errors.full_name ? "reg-full-name-error" : undefined}
+              placeholder="Jane Doe"
+              {...register("full_name")}
+            />
             {errors.full_name && (
-              <p className="mt-1 text-xs text-danger">{errors.full_name.message}</p>
+              <p id="reg-full-name-error" role="alert" className="mt-1 text-xs text-danger">
+                {errors.full_name.message}
+              </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Work Email</label>
-            <Input type="email" placeholder="jane@acme.com" {...register("email")} />
-            {errors.email && <p className="mt-1 text-xs text-danger">{errors.email.message}</p>}
+            <label htmlFor="reg-email" className="mb-1 block text-xs font-medium text-muted-foreground">
+              Work Email
+            </label>
+            <Input
+              id="reg-email"
+              type="email"
+              autoComplete="email"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "reg-email-error" : undefined}
+              placeholder="jane@acme.com"
+              {...register("email")}
+            />
+            {errors.email && (
+              <p id="reg-email-error" role="alert" className="mt-1 text-xs text-danger">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Password</label>
+            <label htmlFor="reg-password" className="mb-1 block text-xs font-medium text-muted-foreground">
+              Password
+            </label>
             <Input
+              id="reg-password"
               type="password"
+              autoComplete="new-password"
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={errors.password ? "reg-password-error" : undefined}
               placeholder="Min 8 chars, upper, lower, digit"
               {...register("password")}
             />
             {errors.password && (
-              <p className="mt-1 text-xs text-danger">{errors.password.message}</p>
+              <p id="reg-password-error" role="alert" className="mt-1 text-xs text-danger">
+                {errors.password.message}
+              </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+            <label htmlFor="reg-org-name" className="mb-1 block text-xs font-medium text-muted-foreground">
               Organization Name
             </label>
-            <Input placeholder="Acme Corp" {...register("organization_name")} />
+            <Input
+              id="reg-org-name"
+              autoComplete="organization"
+              aria-invalid={Boolean(errors.organization_name)}
+              aria-describedby={errors.organization_name ? "reg-org-name-error" : undefined}
+              placeholder="Acme Corp"
+              {...register("organization_name")}
+            />
             {errors.organization_name && (
-              <p className="mt-1 text-xs text-danger">{errors.organization_name.message}</p>
+              <p id="reg-org-name-error" role="alert" className="mt-1 text-xs text-danger">
+                {errors.organization_name.message}
+              </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+            <label htmlFor="reg-org-tz" className="mb-1 block text-xs font-medium text-muted-foreground">
               Organization Timezone
             </label>
-            <Input {...register("organization_timezone")} />
+            <Input
+              id="reg-org-tz"
+              aria-invalid={Boolean(errors.organization_timezone)}
+              {...register("organization_timezone")}
+            />
           </div>
 
           <Button type="submit" disabled={isSubmitting} className="w-full">
@@ -108,6 +154,13 @@ export function RegisterPage() {
           <Link to="/login" className="font-medium text-primary-hover hover:underline">
             Sign in
           </Link>
+        </p>
+        <p className="mt-2 text-center text-[11px] text-muted-foreground">
+          See how we handle workspace data in our{" "}
+          <Link to="/privacy" className="text-primary-hover hover:underline">
+            Privacy Policy
+          </Link>
+          .
         </p>
       </Card>
     </div>

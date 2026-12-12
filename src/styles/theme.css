@@ -11,8 +11,8 @@
   --wp-warning: #f59e0b;
   --wp-danger: #f43f5e;
   --wp-text-primary: #09090b;
-  --wp-text-secondary: #52525b;
-  --wp-text-muted: #71717a;
+  --wp-text-secondary: #3f3f46;
+  --wp-text-muted: #52525b;
 }
 
 .dark {
@@ -28,6 +28,6 @@
   --wp-warning: #f59e0b;
   --wp-danger: #f43f5e;
   --wp-text-primary: #fafafa;
-  --wp-text-secondary: #a1a1aa;
-  --wp-text-muted: #52525b;
+  --wp-text-secondary: #d4d4d8;
+  --wp-text-muted: #a1a1aa;
 }

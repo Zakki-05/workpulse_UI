@@ -109,6 +109,9 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"
@@ -170,7 +173,7 @@ export function AppShell() {
           </div>
         )}
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto p-2.5">
+        <nav aria-label="Primary navigation" className="flex-1 space-y-0.5 overflow-y-auto p-2.5">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -279,20 +282,26 @@ export function AppShell() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6">
+        <main id="main-content" tabIndex={-1} className="flex-1 p-4 outline-none lg:p-6">
           <Outlet />
         </main>
       </div>
 
       {/* Cmd+K Command Palette Modal */}
       {cmdOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-24">
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center pt-24"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick navigation"
+        >
           <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setCmdOpen(false)} />
           <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
             <div className="flex items-center border-b border-border px-4">
-              <Search className="h-4 w-4 text-muted-foreground" />
+              <Search aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
               <input
                 autoFocus
+                aria-label="Search modules"
                 value={cmdQuery}
                 onChange={(e) => setCmdQuery(e.target.value)}
                 placeholder="Jump to module..."

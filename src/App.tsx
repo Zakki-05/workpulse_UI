@@ -6,6 +6,8 @@ import { ToastViewport } from "@/components/shared/ToastProvider";
 import { LoginPage } from "@/features/auth/LoginPage";
 import { RegisterPage } from "@/features/auth/RegisterPage";
 import { LandingPage } from "@/features/landing/LandingPage";
+import { PrivacyPolicyPage } from "@/features/legal/PrivacyPolicyPage";
+import { AssetLicensePage } from "@/features/legal/AssetLicensePage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { AttendancePage } from "@/features/attendance/AttendancePage";
 import { TimeTrackingPage } from "@/features/time-tracking/TimeTrackingPage";
@@ -40,6 +42,8 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/licenses" element={<AssetLicensePage />} />
 
         <Route path="/" element={<HomeOrLanding />}>
           <Route index element={<DashboardPage />} />

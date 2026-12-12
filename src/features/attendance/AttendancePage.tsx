@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
@@ -184,7 +185,19 @@ export function AttendancePage() {
         </div>
       </div>
 
+      <div className="rounded-lg border border-border bg-card/60 px-3.5 py-2.5 text-[11px] text-muted-foreground">
+        <strong className="font-medium text-foreground">Location privacy:</strong> GPS coordinates
+        are optional and requested only during an explicit clock-in or clock-out event when you
+        enable the checkbox above. WorkPulse never performs background tracking. Coordinates are
+        restricted to authorized organization personnel and governed by your workspace retention
+        policy.{" "}
+        <Link to="/privacy" className="text-primary-hover hover:underline">
+          Privacy Policy
+        </Link>
+      </div>
+
       <DataTable
+        caption="Attendance history"
         columns={columns}
         data={historyData?.items ?? []}
         rowKey={(r) => r.id}

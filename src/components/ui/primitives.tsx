@@ -25,7 +25,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-medium transition outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-medium transition outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
         buttonStyles[variant],
         className
       )}
@@ -137,7 +137,11 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border p-10 text-center">
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border p-10 text-center"
+    >
       <p className="text-sm font-medium text-foreground">{title}</p>
       <p className="mt-1 max-w-sm text-xs text-muted-foreground">{description}</p>
       {action && <div className="mt-4">{action}</div>}
@@ -153,7 +157,10 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-danger/30 bg-danger/5 p-8 text-center">
+    <div
+      role="alert"
+      className="flex flex-col items-center justify-center rounded-xl border border-danger/30 bg-danger/5 p-8 text-center"
+    >
       <AlertTriangle className="h-6 w-6 text-danger" />
       <p className="mt-2 text-sm font-medium text-foreground">Unable to load view</p>
       <p className="mt-1 text-xs text-muted-foreground">{message}</p>

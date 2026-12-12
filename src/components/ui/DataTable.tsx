@@ -19,6 +19,7 @@ interface DataTableProps<T> {
   emptyTitle?: string;
   emptyDescription?: string;
   emptyAction?: ReactNode;
+  caption?: string;
 }
 
 export function DataTable<T>({
@@ -32,6 +33,7 @@ export function DataTable<T>({
   emptyTitle = "No records found",
   emptyDescription = "Nothing to display yet.",
   emptyAction,
+  caption,
 }: DataTableProps<T>) {
   if (isLoading) {
     return (
@@ -57,10 +59,11 @@ export function DataTable<T>({
     <Card className="overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-[13px]">
+          {caption && <caption className="sr-only">{caption}</caption>}
           <thead className="border-b border-border bg-muted/50 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
             <tr>
               {columns.map((col) => (
-                <th key={col.key} className={`px-4 py-3 ${col.className ?? ""}`}>
+                <th key={col.key} scope="col" className={`px-4 py-3 ${col.className ?? ""}`}>
                   {col.header}
                 </th>
               ))}

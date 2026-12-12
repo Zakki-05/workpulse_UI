@@ -176,13 +176,16 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground obsidian-radial-glow">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       {/* Sticky Frosted-Glass Navbar */}
       <header className="sticky top-0 z-30 border-b border-border bg-background/75 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <WorkPulseLogo size="sm" showWordmark />
 
-            <nav className="hidden items-center gap-5 text-xs font-medium text-muted-foreground md:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-5 text-xs font-medium text-muted-foreground md:flex">
               <a href="#features" className="hover:text-foreground">Features</a>
               <a href="#workflow" className="hover:text-foreground">Workflow</a>
               <a href="#roles" className="hover:text-foreground">Roles</a>
@@ -211,6 +214,7 @@ export function LandingPage() {
       </header>
 
       {/* Hero Section */}
+      <main id="main-content" tabIndex={-1} className="outline-none">
       <section className="mx-auto max-w-6xl px-4 pt-16 pb-14 text-center sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -262,15 +266,18 @@ export function LandingPage() {
           </div>
         </motion.div>
 
-        {/* Live Product Preview Bento Card */}
+        {/* Sample Product Preview Bento Card */}
         <Card className="mx-auto mt-12 max-w-4xl overflow-hidden p-5 text-left">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
             <div className="flex items-center gap-3">
               <LivePulse active />
               <div>
-                <p className="text-xs font-semibold">Live Workforce Telemetry</p>
+                <p className="text-xs font-semibold">
+                  Sample Interface Preview{" "}
+                  <span className="font-normal text-muted-foreground">(Illustrative Data)</span>
+                </p>
                 <p className="text-[11px] text-muted-foreground">
-                  Server-verified UTC session · Geofence active
+                  Example dashboard layout · Values shown are placeholders, not customer statistics
                 </p>
               </div>
             </div>
@@ -315,8 +322,8 @@ export function LandingPage() {
             <p className="mt-1 text-xs text-muted-foreground">Isolated Business Modules</p>
           </div>
           <div>
-            <p className="font-mono text-2xl font-bold tabular-nums text-primary-hover">25+</p>
-            <p className="mt-1 text-xs text-muted-foreground">Normalized Postgres Tables</p>
+            <p className="font-mono text-2xl font-bold tabular-nums text-primary-hover">PostgreSQL</p>
+            <p className="mt-1 text-xs text-muted-foreground">Relational Schema + Alembic Migrations</p>
           </div>
           <div>
             <p className="font-mono text-2xl font-bold tabular-nums text-primary-hover">4</p>
@@ -428,7 +435,7 @@ export function LandingPage() {
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-semibold">{plan.name}</h3>
-                  {plan.highlighted && <Badge variant="info">Popular</Badge>}
+                  {plan.highlighted && <Badge variant="info">Full Analytics</Badge>}
                 </div>
                 <div className="mt-3 flex items-baseline gap-1">
                   <span className="font-mono text-2xl font-bold tabular-nums">{plan.price}</span>
@@ -446,11 +453,34 @@ export function LandingPage() {
               </div>
               <Link to="/register" className="mt-6 block">
                 <Button variant={plan.highlighted ? "primary" : "outline"} className="w-full">
-                  Start with {plan.name}
+                  Select {plan.name}
                 </Button>
               </Link>
             </Card>
           ))}
+        </div>
+
+        <div className="mt-6 rounded-xl border border-border bg-card/60 p-4 text-xs leading-relaxed text-muted-foreground">
+          <p className="font-semibold text-foreground">Pricing &amp; Billing Disclosures</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>
+              All prices are listed in <strong>USD</strong> and{" "}
+              <strong>exclude applicable taxes</strong> (such as VAT, GST, or sales tax).
+            </li>
+            <li>
+              <strong>Billing &amp; renewal:</strong> Paid plans (Starter and Professional) are
+              billed monthly and renew automatically unless cancelled before the next billing cycle.
+              Enterprise plans are quoted annually under a separate agreement.
+            </li>
+            <li>
+              <strong>Trial &amp; cancellation:</strong> The Free plan has no time limit for up to
+              10 employees. Paid subscriptions can be cancelled at any time from workspace settings
+              with no cancellation fee; access continues through the end of the paid period.
+            </li>
+            <li>
+              No hidden mandatory setup fees are added at checkout.
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -459,7 +489,7 @@ export function LandingPage() {
         <Card className="flex flex-col items-center justify-between gap-6 p-8 text-center sm:flex-row sm:text-left">
           <div>
             <div className="flex items-center justify-center gap-2 text-xs font-medium text-primary-hover sm:justify-start">
-              <Sparkles className="h-4 w-4" /> Ready in under 60 seconds
+              <Sparkles aria-hidden="true" className="h-4 w-4" /> Self-service workspace setup
             </div>
             <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
               Launch your organization&apos;s WorkPulse workspace today.
@@ -478,21 +508,25 @@ export function LandingPage() {
         </Card>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="border-t border-border bg-card/40 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-muted-foreground sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-primary-hover" />
+            <Building2 aria-hidden="true" className="h-4 w-4 text-primary-hover" />
             <span className="font-semibold text-foreground">WorkPulse</span>
             <span>· Multi-Tenant Workforce Management SaaS</span>
           </div>
-          <div className="flex items-center gap-5">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-5">
             <span className="flex items-center gap-1">
-              <Lock className="h-3.5 w-3.5" /> Argon2id + PBAC Secured
+              <Lock aria-hidden="true" className="h-3.5 w-3.5" /> Argon2id + PBAC Secured
             </span>
+            <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
+            <Link to="/licenses" className="hover:text-foreground">Asset &amp; Licenses</Link>
             <Link to="/login" className="hover:text-foreground">Sign In</Link>
             <Link to="/register" className="hover:text-foreground">Register</Link>
-          </div>
+          </nav>
         </div>
       </footer>
     </div>

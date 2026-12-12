@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface WorkPulseLogoProps {
@@ -28,16 +28,18 @@ export function WorkPulseLogo({
   const pulseGrad = `wp-pulse-${uid}`;
   const glowFilter = `wp-glow-${uid}`;
   const dims = SIZE_MAP[size];
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = animated && !prefersReducedMotion;
 
   return (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <motion.div
-        whileHover={animated ? { scale: 1.06 } : undefined}
+        whileHover={shouldAnimate ? { scale: 1.06 } : undefined}
         transition={{ type: "spring", stiffness: 320, damping: 20 }}
         className={cn("relative flex items-center justify-center", dims.box)}
       >
         {/* Ambient radial pulse glow behind the center peak */}
-        {animated && (
+        {shouldAnimate && (
           <motion.div
             aria-hidden="true"
             animate={{ opacity: [0.25, 0.65, 0.25], scale: [0.92, 1.08, 0.92] }}
@@ -52,7 +54,8 @@ export function WorkPulseLogo({
           xmlns="http://www.w3.org/2000/svg"
           shapeRendering="geometricPrecision"
           className="relative h-full w-full shrink-0 overflow-visible"
-          aria-label="WorkPulse Logo"
+          role="img"
+          aria-label="WorkPulse logo"
         >
           <defs>
             <linearGradient id={leftGrad} x1="8" y1="22" x2="48" y2="86" gradientUnits="userSpaceOnUse">
@@ -86,15 +89,15 @@ export function WorkPulseLogo({
           <motion.path
             d="M12 24 H27 L34 40 H24 L19 30 H17 L27 52 H18 L12 24 Z"
             fill={`url(#${leftGrad})`}
-            initial={animated ? { opacity: 0, x: -4 } : undefined}
-            animate={animated ? { opacity: 1, x: 0 } : undefined}
+            initial={shouldAnimate ? { opacity: 0, x: -4 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
             transition={{ duration: 0.45, ease: "easeOut" }}
           />
           <motion.path
             d="M19 56 H28 L37 76 L43 62 L49 71 L38 88 H33 L19 56 Z"
             fill={`url(#${leftGrad})`}
-            initial={animated ? { opacity: 0, y: 4 } : undefined}
-            animate={animated ? { opacity: 1, y: 0 } : undefined}
+            initial={shouldAnimate ? { opacity: 0, y: 4 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           />
 
@@ -102,15 +105,15 @@ export function WorkPulseLogo({
           <motion.path
             d="M108 24 H93 L86 40 H96 L101 30 H103 L93 52 H102 L108 24 Z"
             fill={`url(#${rightGrad})`}
-            initial={animated ? { opacity: 0, x: 4 } : undefined}
-            animate={animated ? { opacity: 1, x: 0 } : undefined}
+            initial={shouldAnimate ? { opacity: 0, x: 4 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
             transition={{ duration: 0.45, ease: "easeOut" }}
           />
           <motion.path
             d="M101 56 H92 L83 76 L77 62 L71 71 L82 88 H87 L101 56 Z"
             fill={`url(#${rightGrad})`}
-            initial={animated ? { opacity: 0, y: 4 } : undefined}
-            animate={animated ? { opacity: 1, y: 0 } : undefined}
+            initial={shouldAnimate ? { opacity: 0, y: 4 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           />
 
@@ -121,13 +124,13 @@ export function WorkPulseLogo({
             strokeWidth="5.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={animated ? { pathLength: 0, opacity: 0.4 } : undefined}
-            animate={animated ? { pathLength: 1, opacity: 1 } : undefined}
+            initial={shouldAnimate ? { pathLength: 0, opacity: 0.4 } : undefined}
+            animate={shouldAnimate ? { pathLength: 1, opacity: 1 } : undefined}
             transition={{ duration: 0.9, ease: "easeInOut" }}
           />
 
           {/* Traveling Live Pulse Energy Spark */}
-          {animated && (
+          {shouldAnimate && (
             <motion.path
               d="M18 48 H37 L44 33 L51 58 L60 12 L69 58 L76 33 L83 48 H102"
               stroke="#FAFAFA"

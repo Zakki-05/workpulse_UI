@@ -58,18 +58,44 @@ export function LoginPage() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
-            <Input type="email" placeholder="you@company.com" {...register("email")} />
-            {errors.email && <p className="mt-1 text-xs text-danger">{errors.email.message}</p>}
+            <label htmlFor="login-email" className="mb-1 block text-xs font-medium text-muted-foreground">
+              Email
+            </label>
+            <Input
+              id="login-email"
+              type="email"
+              autoComplete="email"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "login-email-error" : undefined}
+              placeholder="you@company.com"
+              {...register("email")}
+            />
+            {errors.email && (
+              <p id="login-email-error" role="alert" className="mt-1 text-xs text-danger">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Password</label>
-            <Input type="password" placeholder="••••••••" {...register("password")} />
+            <label htmlFor="login-password" className="mb-1 block text-xs font-medium text-muted-foreground">
+              Password
+            </label>
+            <Input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={errors.password ? "login-password-error" : undefined}
+              placeholder="••••••••"
+              {...register("password")}
+            />
             {errors.password && (
-              <p className="mt-1 text-xs text-danger">{errors.password.message}</p>
+              <p id="login-password-error" role="alert" className="mt-1 text-xs text-danger">
+                {errors.password.message}
+              </p>
             )}
           </div>
 
@@ -88,6 +114,13 @@ export function LoginPage() {
           <Link to="/register" className="font-medium text-primary-hover hover:underline">
             Create an account
           </Link>
+        </p>
+        <p className="mt-2 text-center text-[11px] text-muted-foreground">
+          By signing in, you acknowledge our{" "}
+          <Link to="/privacy" className="text-primary-hover hover:underline">
+            Privacy Policy
+          </Link>
+          .
         </p>
       </Card>
     </div>
