@@ -16,18 +16,18 @@
 }
 
 .dark {
-  --wp-bg-canvas: #09090b;
-  --wp-bg-surface: #111114;
-  --wp-bg-muted: #18181b;
-  --wp-border-hairline: rgba(255, 255, 255, 0.08);
-  --wp-border-hover: rgba(129, 140, 248, 0.35);
-  --wp-accent: #6366f1;
-  --wp-accent-hover: #818cf8;
-  --wp-accent-fg: #fafafa;
+  --wp-bg-canvas: #141414;
+  --wp-bg-surface: #1a1a1a;
+  --wp-bg-muted: #262626;
+  --wp-border-hairline: #262626;
+  --wp-border-hover: #4d4d4d;
+  --wp-accent: #703bf7;
+  --wp-accent-hover: #a685fa;
+  --wp-accent-fg: #ffffff;
   --wp-pulse: #10b981;
   --wp-warning: #f59e0b;
   --wp-danger: #f43f5e;
-  --wp-text-primary: #fafafa;
-  --wp-text-secondary: #d4d4d8;
-  --wp-text-muted: #a1a1aa;
+  --wp-text-primary: #ffffff;
+  --wp-text-secondary: #cccccc;
+  --wp-text-muted: #999999;
 }

@@ -126,7 +126,7 @@ export function AppShell() {
       {/* Command-First Collapsible Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex flex-col border-r border-border bg-card transition-all duration-200 lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex h-screen flex-col border-r border-border bg-card transition-all duration-200 lg:sticky lg:top-0 lg:shrink-0 lg:translate-x-0",
           collapsed ? "lg:w-[70px]" : "w-64",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
@@ -162,7 +162,7 @@ export function AppShell() {
 
         {/* Quick Command Hint */}
         {!collapsed && (
-          <div className="px-3 pt-3">
+          <div className="px-3 pt-2.5 pb-1">
             <button
               onClick={() => setCmdOpen(true)}
               className="flex w-full items-center justify-between rounded-lg border border-border bg-background/70 px-3 py-1.5 text-xs text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
@@ -177,7 +177,7 @@ export function AppShell() {
           </div>
         )}
 
-        <nav aria-label="Primary navigation" className="flex-1 space-y-0.5 overflow-y-auto p-2.5">
+        <nav aria-label="Primary navigation" className="sidebar-scroll min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-1.5">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -187,7 +187,7 @@ export function AppShell() {
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition",
+                  "flex items-center gap-3 rounded-lg px-3 py-1.5 text-[13px] font-medium transition",
                   collapsed && "justify-center px-2",
                   isActive
                     ? "bg-primary/15 text-primary-hover"
