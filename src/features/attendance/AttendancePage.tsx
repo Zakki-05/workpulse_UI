@@ -24,7 +24,7 @@ export function AttendancePage() {
   const queryClient = useQueryClient();
   const pushToast = useToastStore((s) => s.push);
   const orgId = useAuthStore((s) => s.activeOrganizationId);
-  const [includeLocation, setIncludeLocation] = useState(false);
+  const [includeLocation, setIncludeLocation] = useState(true);
 
   const { data: todayData } = useQuery({
     queryKey: ["attendance-today", orgId],
@@ -58,8 +58,14 @@ export function AttendancePage() {
             longitude: pos.coords.longitude,
             accuracy_meters: pos.coords.accuracy,
           }),
-        () => resolve({}),
-        { enableHighAccuracy: true, timeout: 5000 }
+        () => {
+          pushToast(
+            "Location permission denied or unavailable — allow GPS in your browser or disable Geofence Required in Settings.",
+            "error"
+          );
+          resolve({});
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
       );
     });
 
