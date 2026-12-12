@@ -17,11 +17,13 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
+  Receipt,
   Search,
   Settings,
   Sun,
   Timer,
   Users,
+  Wallet,
   X,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -41,6 +43,8 @@ const NAV_ITEMS = [
   { to: "/departments", label: "Departments", icon: Building2 },
   { to: "/shifts", label: "Shifts", icon: CalendarClock },
   { to: "/leaves", label: "Leave Management", icon: CalendarOff },
+  { to: "/payroll", label: "Payroll", icon: Wallet },
+  { to: "/expenses", label: "Expenses", icon: Receipt },
   { to: "/reports", label: "Reports", icon: BarChart3 },
   { to: "/notifications", label: "Notifications", icon: Bell },
   { to: "/settings", label: "Settings", icon: Settings },

@@ -16,6 +16,8 @@ import { EmployeesPage } from "@/features/employees/EmployeesPage";
 import { DepartmentsPage } from "@/features/departments/DepartmentsPage";
 import { ShiftsPage } from "@/features/shifts/ShiftsPage";
 import { LeavesPage } from "@/features/leaves/LeavesPage";
+import { PayrollPage } from "@/features/payroll/PayrollPage";
+import { ExpensesPage } from "@/features/expenses/ExpensesPage";
 import { ReportsPage } from "@/features/reports/ReportsPage";
 import { NotificationsPage } from "@/features/notifications/NotificationsPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
@@ -54,6 +56,8 @@ export default function App() {
           <Route path="departments" element={<ProtectedRoute><DepartmentsPage /></ProtectedRoute>} />
           <Route path="shifts" element={<ProtectedRoute><ShiftsPage /></ProtectedRoute>} />
           <Route path="leaves" element={<ProtectedRoute><LeavesPage /></ProtectedRoute>} />
+          <Route path="payroll" element={<ProtectedRoute><PayrollPage /></ProtectedRoute>} />
+          <Route path="expenses" element={<ProtectedRoute><ExpensesPage /></ProtectedRoute>} />
           <Route path="reports" element={<ProtectedRoute><ReportsPage /></ProtectedRoute>} />
           <Route path="notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
           <Route path="settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
