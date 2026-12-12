@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
 import {
   BarChart3,
   Bell,
@@ -112,7 +113,12 @@ export function AppShell() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="relative flex min-h-screen bg-background text-foreground">
+      {/* Subtle ambient Liquid Glass glow orbs behind every authenticated page */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="liquid-orb-a absolute -top-28 right-[8%] h-80 w-80 rounded-full bg-[#703BF7]/14 blur-[120px]" />
+        <div className="liquid-orb-b absolute bottom-[6%] left-[22%] h-72 w-72 rounded-full bg-emerald-400/8 blur-[120px]" />
+      </div>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -229,30 +235,30 @@ export function AppShell() {
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Sticky Frosted-Glass Top Bar with Breadcrumbs */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-border bg-card/75 px-4 backdrop-blur-md lg:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-card/75 px-3 backdrop-blur-md sm:gap-4 sm:px-4 lg:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
-              className="rounded-lg p-1.5 hover:bg-muted lg:hidden"
+              className="shrink-0 rounded-lg p-1.5 hover:bg-muted lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
 
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs">
-              <span className="text-muted-foreground">WorkPulse</span>
-              <ChevronRight className="h-3.5 w-3.5 text-subtle" />
-              <span className="font-medium text-foreground">{currentNav.label}</span>
+            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs">
+              <span className="hidden text-muted-foreground sm:inline">WorkPulse</span>
+              <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-subtle sm:inline" />
+              <span className="truncate font-medium text-foreground">{currentNav.label}</span>
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             {memberships.length > 0 && (
               <Select
                 aria-label="Organization selector"
                 value={activeOrganizationId || ""}
                 onChange={(e) => setActiveOrganizationId(e.target.value)}
-                className="w-44 py-1.5 text-xs"
+                className="w-28 max-w-[38vw] py-1.5 text-xs sm:w-44"
               >
                 {memberships.map((m) => (
                   <option key={m.organization_id} value={m.organization_id}>
@@ -264,7 +270,7 @@ export function AppShell() {
 
             <button
               onClick={() => navigate("/notifications")}
-              className="relative flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs hover:bg-muted"
+              className="relative flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-xs hover:bg-muted sm:px-2.5"
               aria-label="Notifications"
             >
               <Bell className="h-3.5 w-3.5" />
@@ -278,7 +284,7 @@ export function AppShell() {
 
             <button
               onClick={toggleTheme}
-              className="rounded-lg border border-border bg-card p-2 hover:bg-muted"
+              className="shrink-0 rounded-lg border border-border bg-card p-2 hover:bg-muted"
               aria-label="Toggle theme"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
@@ -286,8 +292,15 @@ export function AppShell() {
           </div>
         </header>
 
-        <main id="main-content" tabIndex={-1} className="flex-1 p-4 outline-none lg:p-6">
-          <Outlet />
+        <main id="main-content" tabIndex={-1} className="relative z-10 min-w-0 flex-1 overflow-x-clip p-3 outline-none sm:p-4 lg:p-6">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 

@@ -275,7 +275,7 @@ export function LandingPage() {
               </div>
 
               {/* 3-Card Stat Strip */}
-              <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-4">
+              <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
                 <div className="liquid-glass rounded-xl p-4 sm:p-5">
                   <p className="font-mono text-2xl font-bold tabular-nums sm:text-3xl">$0</p>
                   <p className="mt-1 text-[11px] text-muted-foreground sm:text-xs">Free Forever (MIT)</p>

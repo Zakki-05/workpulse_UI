@@ -96,7 +96,7 @@ export function NotificationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold">Notifications</h1>
           <p className="text-sm text-muted-foreground">
@@ -202,7 +202,7 @@ export function NotificationsPage() {
           <EmptyState title="You're all caught up" description="No notifications to display." />
         ) : (
           items.map((n: any) => (
-            <Card key={n.id} className="flex items-center justify-between gap-4 p-4">
+            <Card key={n.id} className="flex flex-col items-start justify-between gap-3 p-4 sm:flex-row sm:items-center">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-medium">{n.title}</p>
@@ -216,7 +216,7 @@ export function NotificationsPage() {
                   </p>
                 )}
               </div>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 flex-wrap items-center gap-2 sm:gap-3">
                 <span className="text-xs text-muted-foreground">
                   {new Date(n.created_at).toLocaleString()}
                 </span>

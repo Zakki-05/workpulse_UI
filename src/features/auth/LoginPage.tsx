@@ -1,11 +1,12 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import { z } from "zod";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/components/shared/ToastProvider";
-import { Button, Card, Input } from "@/components/ui/primitives";
+import { Button, Input } from "@/components/ui/primitives";
 import { WorkPulseLogo } from "@/components/shared/WorkPulseLogo";
 
 const loginSchema = z.object({
@@ -48,8 +49,17 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4 obsidian-radial-glow">
-      <Card className="w-full max-w-md p-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background p-4">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="liquid-orb-a absolute -top-24 left-[18%] h-80 w-80 rounded-full bg-[#703BF7]/20 blur-[120px]" />
+        <div className="liquid-orb-b absolute -bottom-24 right-[15%] h-80 w-80 rounded-full bg-[#A685FA]/14 blur-[120px]" />
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="liquid-glass-strong liquid-shimmer relative z-10 w-full max-w-md rounded-3xl p-8"
+      >
         <div className="mb-6 flex items-center gap-3">
           <WorkPulseLogo size="md" />
           <div>
@@ -122,7 +132,7 @@ export function LoginPage() {
           </Link>
           .
         </p>
-      </Card>
+      </motion.div>
     </div>
   );
 }

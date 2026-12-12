@@ -46,8 +46,8 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-card text-card-foreground",
-        interactive && "bento-card",
+        "liquid-glass rounded-2xl text-card-foreground",
+        interactive && "liquid-shimmer bento-card",
         className
       )}
     >
@@ -60,7 +60,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   return (
     <input
       className={cn(
-        "w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground placeholder:text-subtle outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20",
+        "w-full rounded-lg border border-border bg-background/70 px-3 py-2 text-[13px] text-foreground placeholder:text-subtle outline-none backdrop-blur-sm transition focus:border-primary focus:ring-2 focus:ring-primary/25",
         className
       )}
       {...props}
@@ -72,7 +72,7 @@ export function Select({ className, children, ...props }: SelectHTMLAttributes<H
   return (
     <select
       className={cn(
-        "w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20",
+        "w-full rounded-lg border border-border bg-background/70 px-3 py-2 text-[13px] text-foreground outline-none backdrop-blur-sm transition focus:border-primary focus:ring-2 focus:ring-primary/25",
         className
       )}
       {...props}

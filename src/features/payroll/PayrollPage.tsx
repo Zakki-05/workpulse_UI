@@ -121,7 +121,7 @@ export function PayrollPage() {
           </p>
         </div>
 
-        <div className="flex gap-1 rounded-lg border border-border bg-card p-1">
+        <div className="flex max-w-full gap-1 overflow-x-auto rounded-lg border border-border bg-card p-1">
           {([
             ["runs", "Payroll Runs"],
             ["salaries", "Salary Structures"],
@@ -130,7 +130,7 @@ export function PayrollPage() {
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition ${
                 tab === key ? "bg-primary/15 text-primary-hover" : "text-muted-foreground hover:text-foreground"
               }`}
             >
