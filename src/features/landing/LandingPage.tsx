@@ -291,18 +291,6 @@ export function LandingPage() {
               </div>
             </motion.div>
 
-            {/* Center Floating Circular Badge (Figma Signature Detail) */}
-            <div className="pointer-events-none hidden lg:absolute lg:left-[47%] lg:top-[28%] lg:z-20 lg:flex lg:-translate-x-1/2">
-              <div className="liquid-glass-strong flex h-24 w-24 items-center justify-center rounded-full border border-[#333333] p-2 shadow-2xl">
-                <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-dashed border-[#4D4D4D] text-center">
-                  <ArrowUpRight className="h-5 w-5 text-[#A685FA]" />
-                  <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
-                    Open Source
-                  </span>
-                </div>
-              </div>
-            </div>
-
             {/* Right Visual Panel (Liquid Glass Live Preview) */}
             <motion.div
               initial={{ opacity: 0, y: 24, scale: 0.98 }}
