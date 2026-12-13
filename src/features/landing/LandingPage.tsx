@@ -10,15 +10,20 @@ import {
   CheckCircle2,
   Clock,
   Code2,
+  Database,
   FileSpreadsheet,
   Heart,
+  Layers,
+  Lock,
   MapPin,
   Moon,
+  Radio,
   Receipt,
   Server,
   ShieldCheck,
   Sparkles,
   Sun,
+  UserCheck,
   Users,
   Wallet,
   X,
@@ -26,6 +31,112 @@ import {
 import { useThemeStore } from "@/stores/themeStore";
 import { LivePulse } from "@/components/ui/LivePulse";
 import { WorkPulseLogo } from "@/components/shared/WorkPulseLogo";
+
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    icon: Layers,
+    title: "Create Your Organization",
+    description:
+      "Register a workspace with your timezone, working days, attendance grace period, and optional GPS geofence offices in under two minutes.",
+  },
+  {
+    step: "02",
+    icon: Users,
+    title: "Add Teams, Roles & Shifts",
+    description:
+      "Import employees via CSV or add them individually, organize departments, assign overnight or rotating shifts, and configure leave balances.",
+  },
+  {
+    step: "03",
+    icon: BarChart3,
+    title: "Run Operations End-to-End",
+    description:
+      "Track live clock-ins, approve timesheets and expense claims, finalize monthly payroll with payslips, and export CSV, Excel, or PDF reports.",
+  },
+];
+
+const ROLE_MATRIX = [
+  {
+    role: "Super Admin",
+    badge: "Platform Control",
+    accent: "text-primary-hover border-primary/40 bg-primary/10",
+    capabilities: [
+      "Manage multiple organizations & workspace status",
+      "Full access across attendance, shifts, leaves, payroll & expenses",
+      "Configure system settings & subscription governance",
+    ],
+  },
+  {
+    role: "HR Admin",
+    badge: "Org Operations",
+    accent: "text-pulse border-pulse/40 bg-pulse/10",
+    capabilities: [
+      "Onboard employees, bulk CSV imports & department structures",
+      "Approve corrections, leave requests, payroll runs & expenses",
+      "Generate org-wide analytics & send announcements",
+    ],
+  },
+  {
+    role: "Manager",
+    badge: "Team Oversight",
+    accent: "text-secondary border-secondary/40 bg-secondary/10",
+    capabilities: [
+      "Monitor direct reports' attendance, breaks & working hours",
+      "Approve direct reports' leave requests & shift changes",
+      "Review submitted timesheets & send team notifications",
+    ],
+  },
+  {
+    role: "Employee",
+    badge: "Self-Service",
+    accent: "text-foreground border-border bg-muted/60",
+    capabilities: [
+      "Clock in/out with live break timer & attendance history",
+      "Submit timesheets, leave requests & expense claims",
+      "View personal payslips, shift calendar & notifications",
+    ],
+  },
+];
+
+const SECURITY_ARCHITECTURE = [
+  {
+    icon: Lock,
+    title: "Argon2id & Rotating JWTs",
+    description:
+      "Passwords are hashed with Argon2id. Short-lived HS256 access tokens pair with SHA-256-hashed rotating refresh tokens and reuse detection.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Multi-Tenant Isolation",
+    description:
+      "Every protected request validates X-Organization-ID against active membership and role permissions enforced on backend dependencies.",
+  },
+  {
+    icon: Radio,
+    title: "Redis Scaling & Pub/Sub",
+    description:
+      "Atomic Redis Lua sliding-window rate limiting on auth routes plus Redis Pub/Sub broadcasting for real-time WebSocket notifications across replicas.",
+  },
+  {
+    icon: Database,
+    title: "PostgreSQL & Migrations",
+    description:
+      "SQLAlchemy 2.0 async engine tuned for Neon serverless pooling and multi-instance deployments with versioned Alembic schema migrations.",
+  },
+  {
+    icon: Server,
+    title: "Load-Balanced Ready",
+    description:
+      "Ships with Docker Compose and Nginx least_conn upstream balancing, WebSocket upgrade support, and /health + /ready probes.",
+  },
+  {
+    icon: UserCheck,
+    title: "Auditability & Privacy",
+    description:
+      "Immutable audit trails for attendance corrections, approvals, and auth events, paired with strict security headers and zero hidden tracking.",
+  },
+];
 
 const QUICK_HIGHLIGHTS = [
   { icon: Clock, title: "Live Attendance & Breaks", to: "/attendance" },
@@ -200,13 +311,22 @@ export function LandingPage() {
             <a href="#home" className="rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground">
               Home
             </a>
-            <a href="#modules" className="rounded-lg px-4 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+            <a href="#modules" className="rounded-lg px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
               Modules
             </a>
-            <a href="#open-source" className="rounded-lg px-4 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+            <a href="#how-it-works" className="rounded-lg px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+              How It Works
+            </a>
+            <a href="#roles" className="rounded-lg px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+              Roles
+            </a>
+            <a href="#security" className="rounded-lg px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+              Security
+            </a>
+            <a href="#open-source" className="rounded-lg px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
               Open Source
             </a>
-            <a href="#faq" className="rounded-lg px-4 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+            <a href="#faq" className="rounded-lg px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
               FAQ
             </a>
           </nav>
@@ -457,6 +577,118 @@ export function LandingPage() {
                 </motion.div>
               );
             })}
+          </div>
+        </section>
+
+        {/* 5b. How It Works (3-Step Workflow) */}
+        <section id="how-it-works" className="border-y border-border bg-card/20 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-10 max-w-2xl">
+              <SectionSpark />
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                How WorkPulse Works
+              </h2>
+              <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                Go from initial workspace creation to full attendance, scheduling, payroll, and
+                expense operations in three straightforward steps.
+              </p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {HOW_IT_WORKS.map(({ step, icon: Icon, title, description }) => (
+                <div
+                  key={step}
+                  className="liquid-glass rounded-2xl p-6 transition hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary-hover">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-lg font-semibold text-muted-foreground/70">
+                      {step}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-base font-semibold text-foreground">{title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5c. Role-Based Access Control Matrix */}
+        <section id="roles" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <SectionSpark />
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Built Around 4 Clear Roles
+              </h2>
+              <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                Authorization is enforced on every backend API endpoint — not just hidden in the UI
+                — so every team member sees exactly what they need.
+              </p>
+            </div>
+            <Link
+              to="/register"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-primary/40"
+            >
+              Launch Workspace
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {ROLE_MATRIX.map(({ role, badge, accent, capabilities }) => (
+              <div key={role} className="liquid-glass flex flex-col rounded-2xl p-5">
+                <span
+                  className={`inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${accent}`}
+                >
+                  {badge}
+                </span>
+                <h3 className="mt-3 text-base font-semibold text-foreground">{role}</h3>
+                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-muted-foreground">
+                  {capabilities.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2
+                        aria-hidden="true"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pulse"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 5d. Enterprise Architecture & Security */}
+        <section id="security" className="border-y border-border bg-card/20 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-10 max-w-2xl">
+              <SectionSpark />
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Enterprise Architecture &amp; Security
+              </h2>
+              <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                Designed as a clean modular FastAPI monolith with PostgreSQL, Redis, Nginx, and
+                React — ready to run locally or scale horizontally across replicas.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {SECURITY_ARCHITECTURE.map(({ icon: Icon, title, description }) => (
+                <div key={title} className="liquid-glass rounded-2xl p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-sm font-semibold text-foreground">{title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
