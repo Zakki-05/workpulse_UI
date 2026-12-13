@@ -61,8 +61,8 @@ export function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Organization Settings</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Organization Settings</h1>
+        <p className="text-xs text-muted-foreground">
           Configure timezone, working hours, grace period, and geofencing policies.
         </p>
       </div>

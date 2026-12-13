@@ -73,8 +73,8 @@ export function DepartmentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Departments, Teams &amp; Locations</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Departments, Teams &amp; Locations</h1>
+        <p className="text-xs text-muted-foreground">
           Configure organizational structure and approved geofence coordinates.
         </p>
       </div>
@@ -83,7 +83,7 @@ export function DepartmentsPage() {
         <Card className="p-5 space-y-4">
           <h2 className="text-sm font-semibold">Departments ({departments.length})</h2>
           <div className="flex gap-2">
-            <Input placeholder="Department name" value={deptName} onChange={(e) => setDeptName(e.target.value)} />
+            <Input aria-label="Department name" placeholder="Department name" value={deptName} onChange={(e) => setDeptName(e.target.value)} />
             <Button onClick={() => addDept.mutate()} disabled={!deptName.trim()}>Add</Button>
           </div>
           <ul className="space-y-2 text-sm">
@@ -96,7 +96,7 @@ export function DepartmentsPage() {
         <Card className="p-5 space-y-4">
           <h2 className="text-sm font-semibold">Teams ({teams.length})</h2>
           <div className="flex gap-2">
-            <Input placeholder="Team name" value={teamName} onChange={(e) => setTeamName(e.target.value)} />
+            <Input aria-label="Team name" placeholder="Team name" value={teamName} onChange={(e) => setTeamName(e.target.value)} />
             <Button onClick={() => addTeam.mutate()} disabled={!teamName.trim()}>Add</Button>
           </div>
           <ul className="space-y-2 text-sm">
@@ -109,10 +109,10 @@ export function DepartmentsPage() {
         <Card className="p-5 space-y-4">
           <h2 className="text-sm font-semibold">Geofence Locations ({locations.length})</h2>
           <div className="space-y-2">
-            <Input placeholder="Office name" value={locName} onChange={(e) => setLocName(e.target.value)} />
+            <Input aria-label="Office location name" placeholder="Office name" value={locName} onChange={(e) => setLocName(e.target.value)} />
             <div className="grid grid-cols-2 gap-2">
-              <Input placeholder="Lat" value={lat} onChange={(e) => setLat(e.target.value)} />
-              <Input placeholder="Lng" value={lng} onChange={(e) => setLng(e.target.value)} />
+              <Input aria-label="Office latitude" placeholder="Lat" value={lat} onChange={(e) => setLat(e.target.value)} />
+              <Input aria-label="Office longitude" placeholder="Lng" value={lng} onChange={(e) => setLng(e.target.value)} />
             </div>
             <Button className="w-full" onClick={() => addLoc.mutate()} disabled={!locName.trim()}>
               Add Location (150m radius)

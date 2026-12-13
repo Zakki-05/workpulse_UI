@@ -193,11 +193,11 @@ export function AppShell() {
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-1.5 text-[13px] font-medium transition",
+                  "group relative flex items-center gap-3 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
                   collapsed && "justify-center px-2",
                   isActive
-                    ? "bg-primary/15 text-primary-hover"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                    ? "bg-primary/15 text-primary-hover shadow-[inset_2px_0_0_0_var(--wp-primary)]"
+                    : "text-muted-foreground hover:bg-muted/75 hover:text-foreground"
                 )
               }
             >

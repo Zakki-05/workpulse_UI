@@ -1,37 +1,51 @@
 :root {
-  --wp-bg-canvas: #f8fafc;
+  /* Phase 2 Semantic Design System Tokens (Light Theme) */
+  --wp-bg: #f8fafc;
   --wp-bg-sidebar: #ffffff;
-  --wp-bg-surface: #ffffff;
-  --wp-bg-muted: #f1f5f9;
-  --wp-border-hairline: rgba(15, 23, 42, 0.09);
-  --wp-border-hover: rgba(59, 130, 246, 0.4);
-  --wp-accent: #3b82f6;
-  --wp-accent-hover: #2563eb;
-  --wp-accent-fg: #ffffff;
-  --wp-secondary: #06b6d4;
-  --wp-pulse: #22c55e;
-  --wp-warning: #f59e0b;
-  --wp-danger: #ef4444;
+  --wp-bg-card: #ffffff;
+  --wp-primary: #2563eb;
+  --wp-secondary: #0891b2;
+  --wp-success: #16a34a;
+  --wp-warning: #d97706;
+  --wp-danger: #dc2626;
   --wp-text-primary: #0f172a;
-  --wp-text-secondary: #334155;
+  --wp-text-secondary: #475569;
+
+  /* Compatibility aliases consumed across Tailwind v4 theme & existing components */
+  --wp-bg-canvas: var(--wp-bg);
+  --wp-bg-surface: var(--wp-bg-card);
+  --wp-bg-muted: #f1f5f9;
+  --wp-border-hairline: rgba(15, 23, 42, 0.1);
+  --wp-border-hover: rgba(37, 99, 235, 0.42);
+  --wp-accent: var(--wp-primary);
+  --wp-accent-hover: #1d4ed8;
+  --wp-accent-fg: #ffffff;
+  --wp-pulse: var(--wp-success);
   --wp-text-muted: #64748b;
 }
 
 .dark {
-  --wp-bg-canvas: #0b1120;
+  /* Phase 2 Semantic Design System Tokens (Dark Theme) */
+  --wp-bg: #0b1120;
   --wp-bg-sidebar: #111827;
-  --wp-bg-surface: #172033;
-  --wp-bg-muted: #1e293b;
-  --wp-border-hairline: rgba(148, 163, 184, 0.14);
-  --wp-border-hover: rgba(59, 130, 246, 0.45);
-  --wp-accent: #3b82f6;
-  --wp-accent-hover: #60a5fa;
-  --wp-accent-fg: #ffffff;
+  --wp-bg-card: #172033;
+  --wp-primary: #3b82f6;
   --wp-secondary: #06b6d4;
-  --wp-pulse: #22c55e;
+  --wp-success: #22c55e;
   --wp-warning: #f59e0b;
   --wp-danger: #ef4444;
   --wp-text-primary: #f8fafc;
-  --wp-text-secondary: #cbd5e1;
+  --wp-text-secondary: #94a3b8;
+
+  /* Compatibility aliases consumed across Tailwind v4 theme & existing components */
+  --wp-bg-canvas: var(--wp-bg);
+  --wp-bg-surface: var(--wp-bg-card);
+  --wp-bg-muted: #1e293b;
+  --wp-border-hairline: rgba(148, 163, 184, 0.16);
+  --wp-border-hover: rgba(59, 130, 246, 0.48);
+  --wp-accent: var(--wp-primary);
+  --wp-accent-hover: #60a5fa;
+  --wp-accent-fg: #ffffff;
+  --wp-pulse: var(--wp-success);
   --wp-text-muted: #94a3b8;
 }

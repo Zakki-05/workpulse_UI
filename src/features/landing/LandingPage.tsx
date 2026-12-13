@@ -41,7 +41,7 @@ const MODULES = [
     description:
       "Server-verified clock-ins, break timers, late-arrival rules, and Haversine GPS geofencing for distributed teams.",
     tags: ["GPS Geofence", "Break Logs", "Audit Trail"],
-    accent: "from-[#703BF7]/35 via-[#262626]/60 to-[#141414]",
+    accent: "from-primary/30 via-primary/10 to-card",
     metric: "96.8%",
     metricLabel: "On-time rate (sample)",
     to: "/attendance",
@@ -52,7 +52,7 @@ const MODULES = [
     description:
       "Configure employee salary structures, generate monthly payroll cycles with tax & allowances, and issue clean payslips.",
     tags: ["Salary Rules", "Tax Auto-Calc", "Payslips"],
-    accent: "from-emerald-500/25 via-[#262626]/60 to-[#141414]",
+    accent: "from-pulse/25 via-pulse/10 to-card",
     metric: "1-Click",
     metricLabel: "Run & finalize cycle",
     to: "/payroll",
@@ -63,7 +63,7 @@ const MODULES = [
     description:
       "Employees submit categorized expense claims while managers approve or reject in real time with full audit history.",
     tags: ["Categories", "Approvals", "Multi-Currency"],
-    accent: "from-sky-500/25 via-[#262626]/60 to-[#141414]",
+    accent: "from-secondary/25 via-secondary/10 to-card",
     metric: "Instant",
     metricLabel: "Manager review queue",
     to: "/expenses",
@@ -74,7 +74,7 @@ const MODULES = [
     description:
       "Build recurring, rotational, and overnight shifts across IANA timezones with zero overlap conflicts.",
     tags: ["Overnight", "Rotations", "Timezones"],
-    accent: "from-[#A685FA]/25 via-[#262626]/60 to-[#141414]",
+    accent: "from-primary/25 via-secondary/10 to-card",
     metric: "24/7",
     metricLabel: "Multi-timezone ready",
     to: "/shifts",
@@ -85,7 +85,7 @@ const MODULES = [
     description:
       "Track annual and sick leave balances, manage company holidays, and route requests cleanly to team leads.",
     tags: ["Balances", "Holidays", "Workflows"],
-    accent: "from-amber-500/20 via-[#262626]/60 to-[#141414]",
+    accent: "from-warning/25 via-warning/10 to-card",
     metric: "Auto",
     metricLabel: "Balance deduction",
     to: "/leaves",
@@ -96,7 +96,7 @@ const MODULES = [
     description:
       "Real-time attendance trends, overtime tracking, and one-click CSV, Excel, and PDF exports ready for accounting.",
     tags: ["CSV / XLSX", "PDF Ready", "Dashboards"],
-    accent: "from-indigo-500/30 via-[#262626]/60 to-[#141414]",
+    accent: "from-secondary/25 via-primary/10 to-card",
     metric: "3 Formats",
     metricLabel: "Instant report exports",
     to: "/reports",
@@ -142,9 +142,9 @@ const FAQS = [
 function SectionSpark() {
   return (
     <div aria-hidden="true" className="mb-3 flex items-center gap-1.5">
-      <Sparkles className="h-5 w-5 text-[#666666]" />
-      <span className="h-2.5 w-2.5 rounded-full bg-[#333333]" />
-      <span className="h-1.5 w-1.5 rounded-full bg-[#262626]" />
+      <Sparkles className="h-5 w-5 text-secondary" />
+      <span className="h-2.5 w-2.5 rounded-full bg-primary/40" />
+      <span className="h-1.5 w-1.5 rounded-full bg-border" />
     </div>
   );
 }
@@ -155,11 +155,11 @@ export function LandingPage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-clip liquid-ambient text-foreground">
       {/* Subtle floating ambient glow for Liquid Glass depth */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-        <div className="liquid-orb-a absolute -top-32 right-[12%] h-[420px] w-[420px] rounded-full bg-[#703BF7]/15 blur-[130px]" />
-        <div className="liquid-orb-b absolute top-[45%] left-[4%] h-[360px] w-[360px] rounded-full bg-[#A685FA]/10 blur-[130px]" />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="liquid-orb-a absolute -top-32 right-[12%] h-[420px] w-[420px] rounded-full bg-primary/14 blur-[130px]" />
+        <div className="liquid-orb-b absolute top-[45%] left-[4%] h-[360px] w-[360px] rounded-full bg-secondary/12 blur-[130px]" />
       </div>
 
       <a href="#main-content" className="skip-link">
@@ -168,12 +168,12 @@ export function LandingPage() {
 
       {/* 1. Top Announcement Banner */}
       {bannerOpen && (
-        <div className="relative z-30 border-b border-border bg-card/90 px-4 py-2.5 text-center text-xs text-muted-foreground backdrop-blur-md">
+        <div className="relative z-30 border-b border-border bg-card/85 px-4 py-2.5 text-center text-xs text-muted-foreground backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 pr-8">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#A685FA]" />
+            <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-secondary" />
             <span>
               WorkPulse is <strong className="font-medium text-foreground">100% Free &amp; Open Source</strong> — Payroll &amp; Expenses ERP now included.{" "}
-              <a href="#open-source" className="underline decoration-[#703BF7] underline-offset-4 hover:text-foreground">
+              <a href="#open-source" className="font-medium text-primary-hover underline decoration-primary/60 underline-offset-4 hover:text-foreground">
                 Learn More
               </a>
             </span>
@@ -215,20 +215,20 @@ export function LandingPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:border-[#4D4D4D] hover:text-foreground"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <Link
               to="/login"
-              className="hidden rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-[#4D4D4D] sm:inline-flex"
+              className="hidden rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-primary/40 sm:inline-flex"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#703BF7] px-4 py-2 text-xs font-medium text-white shadow-lg shadow-[#703BF7]/25 transition hover:bg-[#5f2ee6]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground primary-glow transition hover:bg-primary-hover"
             >
               Get Started
             </Link>
@@ -237,19 +237,19 @@ export function LandingPage() {
       </header>
 
       <main id="main-content" className="relative z-10">
-        {/* 3. Split Hero Section (matches Figma Estatein layout) */}
+        {/* 3. Split Hero Section */}
         <section id="home" className="relative mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 lg:px-8 lg:pt-14">
-          <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Editorial Column */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
               <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px]">
                 Run Your Entire Team with{" "}
-                <span className="bg-gradient-to-r from-[#A685FA] via-[#703BF7] to-emerald-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-primary-hover via-primary to-secondary bg-clip-text text-transparent">
                   WorkPulse
                 </span>
               </h1>
@@ -262,13 +262,13 @@ export function LandingPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#modules"
-                  className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-6 py-3 text-xs font-medium text-foreground transition hover:border-[#4D4D4D]"
+                  className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-6 py-3 text-xs font-medium text-foreground transition hover:border-primary/40"
                 >
                   Explore Modules
                 </a>
                 <Link
                   to="/register"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#703BF7] px-6 py-3 text-xs font-medium text-white shadow-lg shadow-[#703BF7]/30 transition hover:bg-[#5f2ee6]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-xs font-medium text-primary-foreground primary-glow transition hover:bg-primary-hover"
                 >
                   Start Free Workspace <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -278,27 +278,27 @@ export function LandingPage() {
               <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
                 <div className="liquid-glass rounded-xl p-4 sm:p-5">
                   <p className="font-mono text-2xl font-bold tabular-nums sm:text-3xl">$0</p>
-                  <p className="mt-1 text-[11px] text-muted-foreground sm:text-xs">Free Forever (MIT)</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Free Forever (MIT)</p>
                 </div>
                 <div className="liquid-glass rounded-xl p-4 sm:p-5">
                   <p className="font-mono text-2xl font-bold tabular-nums sm:text-3xl">12+</p>
-                  <p className="mt-1 text-[11px] text-muted-foreground sm:text-xs">HR &amp; ERP Modules</p>
+                  <p className="mt-1 text-xs text-muted-foreground">HR &amp; ERP Modules</p>
                 </div>
                 <div className="liquid-glass rounded-xl p-4 sm:p-5">
                   <p className="font-mono text-2xl font-bold tabular-nums sm:text-3xl">4</p>
-                  <p className="mt-1 text-[11px] text-muted-foreground sm:text-xs">RBAC Access Roles</p>
+                  <p className="mt-1 text-xs text-muted-foreground">RBAC Access Roles</p>
                 </div>
               </div>
             </motion.div>
 
             {/* Right Visual Panel (Liquid Glass Live Preview) */}
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              initial={{ opacity: 0, y: 20, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
-              <div className="liquid-glass-strong liquid-shimmer relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[#703BF7]/20 via-card/90 to-background p-6">
+              <div className="liquid-glass-strong liquid-shimmer relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-primary/15 via-card/90 to-background p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                   <div className="flex items-center gap-2.5">
                     <LivePulse active />
@@ -310,8 +310,8 @@ export function LandingPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
-                      Geofence Verified
+                    <span className="rounded-full border border-pulse/30 bg-pulse/10 px-2.5 py-0.5 text-[11px] font-medium text-pulse">
+                      Geofence Ready
                     </span>
                     <span className="rounded-lg border border-border bg-background/80 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums">
                       08:42:19
@@ -323,15 +323,15 @@ export function LandingPage() {
                   <div className="rounded-xl border border-border bg-background/60 p-4">
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                       <span>Active Workforce</span>
-                      <Users className="h-3.5 w-3.5 text-[#A685FA]" />
+                      <Users aria-hidden="true" className="h-3.5 w-3.5 text-primary-hover" />
                     </div>
                     <p className="mt-2 font-mono text-2xl font-bold tabular-nums">128</p>
-                    <p className="mt-0.5 text-[11px] text-emerald-400">94.2% present today</p>
+                    <p className="mt-0.5 text-[11px] text-pulse">Sample metric</p>
                   </div>
                   <div className="rounded-xl border border-border bg-background/60 p-4">
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                       <span>Payroll Cycle</span>
-                      <Wallet className="h-3.5 w-3.5 text-emerald-400" />
+                      <Wallet aria-hidden="true" className="h-3.5 w-3.5 text-secondary" />
                     </div>
                     <p className="mt-2 font-mono text-2xl font-bold tabular-nums">Ready</p>
                     <p className="mt-0.5 text-[11px] text-muted-foreground">Auto tax &amp; payslips</p>
@@ -339,15 +339,15 @@ export function LandingPage() {
                   <div className="rounded-xl border border-border bg-background/60 p-4">
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                       <span>Pending Approvals</span>
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-amber-400" />
+                      <FileSpreadsheet aria-hidden="true" className="h-3.5 w-3.5 text-warning" />
                     </div>
                     <p className="mt-2 font-mono text-2xl font-bold tabular-nums">7</p>
-                    <p className="mt-0.5 text-[11px] text-amber-400">4 leaves · 3 expenses</p>
+                    <p className="mt-0.5 text-[11px] text-warning">Leaves &amp; expenses</p>
                   </div>
                   <div className="rounded-xl border border-border bg-background/60 p-4">
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                       <span>Office Locations</span>
-                      <MapPin className="h-3.5 w-3.5 text-sky-400" />
+                      <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-secondary" />
                     </div>
                     <p className="mt-2 font-mono text-2xl font-bold tabular-nums">8</p>
                     <p className="mt-0.5 text-[11px] text-muted-foreground">Multi-org enabled</p>
@@ -358,7 +358,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. 4-Card Quick Highlight Strip (matches Figma row below Hero) */}
+        {/* 4. 4-Card Quick Highlight Strip */}
         <section className="border-y border-border bg-card/30 py-4">
           <div className="mx-auto grid max-w-7xl gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
             {QUICK_HIGHLIGHTS.map(({ icon: Icon, title, to }) => (
@@ -367,9 +367,9 @@ export function LandingPage() {
                 to={to}
                 className="liquid-glass group relative flex flex-col items-center justify-center rounded-xl px-5 py-6 text-center"
               >
-                <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-[#666666] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A685FA]" />
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#703BF7]/40 bg-[#703BF7]/15 text-[#A685FA] ring-4 ring-[#703BF7]/10">
-                  <Icon className="h-5 w-5" />
+                <ArrowUpRight aria-hidden="true" className="absolute right-4 top-4 h-4 w-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary-hover" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/15 text-primary-hover ring-4 ring-primary/10">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <span className="mt-3.5 text-xs font-medium text-foreground">{title}</span>
               </Link>
@@ -377,7 +377,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 5. Featured Modules Grid (matches Figma Featured Properties cards) */}
+        {/* 5. Featured Modules Grid */}
         <section id="modules" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -392,7 +392,7 @@ export function LandingPage() {
             </div>
             <Link
               to="/login"
-              className="rounded-lg border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground transition hover:border-[#4D4D4D]"
+              className="rounded-lg border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground transition hover:border-primary/40"
             >
               Open Dashboard
             </Link>
@@ -404,25 +404,24 @@ export function LandingPage() {
               return (
                 <motion.div
                   key={mod.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   className="liquid-glass liquid-shimmer flex flex-col justify-between rounded-2xl p-5"
                 >
                   <div>
-                    {/* Visual Card Header */}
                     <div
                       className={`relative flex h-36 flex-col justify-between overflow-hidden rounded-xl border border-border bg-gradient-to-br p-4 ${mod.accent}`}
                     >
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-black/30 text-white backdrop-blur-md">
-                        <Icon className="h-4 w-4" />
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/70 text-primary-hover backdrop-blur-md">
+                        <Icon aria-hidden="true" className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="font-mono text-2xl font-bold tracking-tight text-white tabular-nums">
+                        <p className="font-mono text-2xl font-bold tracking-tight text-foreground tabular-nums">
                           {mod.metric}
                         </p>
-                        <p className="text-[11px] text-white/70">{mod.metricLabel}</p>
+                        <p className="text-[11px] text-muted-foreground">{mod.metricLabel}</p>
                       </div>
                     </div>
 
@@ -431,7 +430,6 @@ export function LandingPage() {
                       {mod.description}
                     </p>
 
-                    {/* Pill Tags (matches Figma Bedroom / Bathroom / Villa pills) */}
                     <div className="mt-4 flex flex-wrap gap-2">
                       {mod.tags.map((tag) => (
                         <span
@@ -444,7 +442,6 @@ export function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Card Footer */}
                   <div className="mt-6 flex items-end justify-between gap-4 border-t border-border pt-4">
                     <div>
                       <p className="text-[11px] text-muted-foreground">License</p>
@@ -452,7 +449,7 @@ export function LandingPage() {
                     </div>
                     <Link
                       to={mod.to}
-                      className="rounded-lg bg-[#703BF7] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#5f2ee6]"
+                      className="rounded-lg bg-primary px-4 py-2.5 text-xs font-medium text-primary-foreground transition hover:bg-primary-hover"
                     >
                       Launch Module
                     </Link>
@@ -476,8 +473,8 @@ export function LandingPage() {
                 license for teams, founders, and developers worldwide.
               </p>
             </div>
-            <span className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-emerald-400">
-              <Heart className="h-3.5 w-3.5" /> MIT Licensed
+            <span className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-pulse">
+              <Heart aria-hidden="true" className="h-3.5 w-3.5" /> MIT Licensed
             </span>
           </div>
 
@@ -485,26 +482,26 @@ export function LandingPage() {
             {OPEN_SOURCE_PILLARS.map(({ icon: Icon, title, description }, idx) => (
               <motion.div
                 key={title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className="liquid-glass rounded-2xl p-6"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#703BF7]/35 bg-[#703BF7]/15 text-[#A685FA]">
-                  <Icon className="h-4 w-4" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary-hover">
+                  <Icon aria-hidden="true" className="h-4 w-4" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold">{title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{description}</p>
-                <div className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Included for everyone
+                <div className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-pulse">
+                  <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5" /> Included for everyone
                 </div>
               </motion.div>
             ))}
           </div>
         </section>
 
-        {/* 7. Frequently Asked Questions (matches Figma FAQ 3-column grid) */}
+        {/* 7. Frequently Asked Questions */}
         <section id="faq" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
             <SectionSpark />
@@ -533,8 +530,9 @@ export function LandingPage() {
                   </div>
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                    className="mt-5 w-fit rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-[#4D4D4D]"
+                    className="mt-5 w-fit rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-primary/40"
                   >
                     {isOpen ? "Show Less" : "Read More"}
                   </button>
@@ -544,8 +542,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 8. Full-Width Bottom CTA Banner (matches Figma bottom banner) */}
-        <section className="border-t border-border bg-gradient-to-r from-[#703BF7]/10 via-card/60 to-background">
+        {/* 8. Full-Width Bottom CTA Banner */}
+        <section className="border-t border-border bg-gradient-to-r from-primary/10 via-card/60 to-background">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -558,7 +556,7 @@ export function LandingPage() {
             </div>
             <Link
               to="/register"
-              className="shrink-0 rounded-lg bg-[#703BF7] px-6 py-3 text-xs font-medium text-white shadow-lg shadow-[#703BF7]/30 transition hover:bg-[#5f2ee6]"
+              className="shrink-0 rounded-lg bg-primary px-6 py-3 text-xs font-medium text-primary-foreground primary-glow transition hover:bg-primary-hover"
             >
               Create Free Workspace
             </Link>
@@ -566,7 +564,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* 9. Multi-Column Footer (matches Figma footer layout) */}
+      {/* 9. Multi-Column Footer */}
       <footer className="border-t border-border bg-background">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-5 lg:px-8">
           <div className="lg:col-span-2">

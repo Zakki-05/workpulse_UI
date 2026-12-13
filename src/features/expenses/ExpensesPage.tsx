@@ -70,8 +70,8 @@ export function ExpensesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Expenses & Reimbursements</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Expenses &amp; Reimbursements</h1>
+        <p className="text-xs text-muted-foreground">
           Submit business expense claims and manage reimbursement approvals.
         </p>
       </div>
@@ -79,8 +79,8 @@ export function ExpensesPage() {
       <Card className="p-5">
         <h2 className="mb-4 text-sm font-semibold">Submit Expense Claim</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (e.g. Client lunch)" />
-          <Select value={category} onChange={(e) => setCategory(e.target.value)}>
+          <Input aria-label="Expense title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (e.g. Client lunch)" />
+          <Select aria-label="Expense category" value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="travel">Travel</option>
             <option value="meals">Meals</option>
             <option value="software">Software</option>
@@ -88,15 +88,15 @@ export function ExpensesPage() {
             <option value="office">Office</option>
             <option value="general">General</option>
           </Select>
-          <Input type="number" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Amount" />
-          <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+          <Input aria-label="Expense amount" type="number" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Amount" />
+          <Select aria-label="Expense currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
             <option value="USD">USD</option>
             <option value="INR">INR</option>
             <option value="GBP">GBP</option>
             <option value="EUR">EUR</option>
             <option value="SGD">SGD</option>
           </Select>
-          <Input type="date" value={expenseDate} onChange={(e) => setExpenseDate(e.target.value)} />
+          <Input aria-label="Expense date" type="date" value={expenseDate} onChange={(e) => setExpenseDate(e.target.value)} />
           <Button
             onClick={() => submitMut.mutate()}
             disabled={submitMut.isPending || !title.trim() || !amount}

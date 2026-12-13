@@ -115,8 +115,8 @@ export function PayrollPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Payroll</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Payroll</h1>
+          <p className="text-xs text-muted-foreground">
             Manage employee compensation, generate payroll cycles, and review payslips.
           </p>
         </div>
@@ -147,10 +147,10 @@ export function PayrollPage() {
             <Card className="p-5">
               <h2 className="mb-4 text-sm font-semibold">Generate New Payroll Run</h2>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                <Input value={runTitle} onChange={(e) => setRunTitle(e.target.value)} placeholder="Run title" />
-                <Input type="date" value={periodStart} onChange={(e) => setPeriodStart(e.target.value)} />
-                <Input type="date" value={periodEnd} onChange={(e) => setPeriodEnd(e.target.value)} />
-                <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+                <Input aria-label="Payroll run title" value={runTitle} onChange={(e) => setRunTitle(e.target.value)} placeholder="Run title" />
+                <Input aria-label="Payroll period start" type="date" value={periodStart} onChange={(e) => setPeriodStart(e.target.value)} />
+                <Input aria-label="Payroll period end" type="date" value={periodEnd} onChange={(e) => setPeriodEnd(e.target.value)} />
+                <Select aria-label="Payroll currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
                   <option value="USD">USD</option>
                   <option value="INR">INR</option>
                   <option value="GBP">GBP</option>

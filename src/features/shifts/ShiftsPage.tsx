@@ -43,8 +43,8 @@ export function ShiftsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Shifts &amp; Scheduling</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Shifts &amp; Scheduling</h1>
+        <p className="text-xs text-muted-foreground">
           Define recurring or overnight shift templates and view weekly schedules.
         </p>
       </div>
@@ -52,9 +52,9 @@ export function ShiftsPage() {
       <Card className="p-5">
         <h2 className="mb-3 text-sm font-semibold">Create Shift Template</h2>
         <div className="grid gap-3 sm:grid-cols-4">
-          <Input placeholder="Shift name (e.g. Night Shift)" value={name} onChange={(e) => setName(e.target.value)} />
-          <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
-          <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+          <Input aria-label="Shift name" placeholder="Shift name (e.g. Night Shift)" value={name} onChange={(e) => setName(e.target.value)} />
+          <Input aria-label="Shift start time" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+          <Input aria-label="Shift end time" type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
           <Button onClick={() => createShift.mutate()} disabled={!name.trim()}>
             Create Shift
           </Button>
