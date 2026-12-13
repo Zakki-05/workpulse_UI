@@ -36,7 +36,7 @@ import { LivePulse } from "@/components/ui/LivePulse";
 import { WorkPulseLogo } from "@/components/shared/WorkPulseLogo";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/attendance", label: "Attendance", icon: Clock },
   { to: "/time-tracking", label: "Time Tracking", icon: Timer },
   { to: "/timesheets", label: "Timesheets", icon: FileSpreadsheet },
