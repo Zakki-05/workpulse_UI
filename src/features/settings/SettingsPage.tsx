@@ -71,12 +71,12 @@ export function SettingsPage() {
         <Card className="space-y-4 p-5">
           <h2 className="text-sm font-semibold">General Profile</h2>
           <div>
-            <label className="mb-1 block text-xs font-medium">Organization Name</label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} />
+            <label htmlFor="settings-org-name" className="mb-1 block text-xs font-medium">Organization Name</label>
+            <Input id="settings-org-name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium">IANA Timezone</label>
-            <Input value={timezone} onChange={(e) => setTimezone(e.target.value)} />
+            <label htmlFor="settings-org-tz" className="mb-1 block text-xs font-medium">IANA Timezone</label>
+            <Input id="settings-org-tz" value={timezone} onChange={(e) => setTimezone(e.target.value)} />
           </div>
           <Button onClick={() => saveProfile.mutate()} disabled={saveProfile.isPending}>
             Save Profile
@@ -87,17 +87,18 @@ export function SettingsPage() {
           <h2 className="text-sm font-semibold">Attendance &amp; Geofence Policies</h2>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium">Work Start</label>
-              <Input type="time" value={workStart} onChange={(e) => setWorkStart(e.target.value)} />
+              <label htmlFor="settings-work-start" className="mb-1 block text-xs font-medium">Work Start</label>
+              <Input id="settings-work-start" type="time" value={workStart} onChange={(e) => setWorkStart(e.target.value)} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium">Work End</label>
-              <Input type="time" value={workEnd} onChange={(e) => setWorkEnd(e.target.value)} />
+              <label htmlFor="settings-work-end" className="mb-1 block text-xs font-medium">Work End</label>
+              <Input id="settings-work-end" type="time" value={workEnd} onChange={(e) => setWorkEnd(e.target.value)} />
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium">Grace Period (minutes)</label>
+            <label htmlFor="settings-grace" className="mb-1 block text-xs font-medium">Grace Period (minutes)</label>
             <Input
+              id="settings-grace"
               type="number"
               value={grace}
               onChange={(e) => setGrace(Number(e.target.value))}

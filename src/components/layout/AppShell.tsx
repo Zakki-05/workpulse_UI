@@ -116,8 +116,8 @@ export function AppShell() {
     <div className="relative flex min-h-screen bg-background text-foreground">
       {/* Subtle ambient Liquid Glass glow orbs behind every authenticated page */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="liquid-orb-a absolute -top-28 right-[8%] h-80 w-80 rounded-full bg-[#703BF7]/14 blur-[120px]" />
-        <div className="liquid-orb-b absolute bottom-[6%] left-[22%] h-72 w-72 rounded-full bg-emerald-400/8 blur-[120px]" />
+        <div className="liquid-orb-a absolute -top-28 right-[8%] h-80 w-80 rounded-full bg-primary/14 blur-[120px]" />
+        <div className="liquid-orb-b absolute bottom-[6%] left-[22%] h-72 w-72 rounded-full bg-secondary/10 blur-[120px]" />
       </div>
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -132,7 +132,7 @@ export function AppShell() {
       {/* Command-First Collapsible Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex h-screen flex-col border-r border-border bg-card transition-all duration-200 lg:sticky lg:top-0 lg:shrink-0 lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex h-screen flex-col border-r border-border bg-sidebar transition-all duration-200 lg:sticky lg:top-0 lg:shrink-0 lg:translate-x-0",
           collapsed ? "lg:w-[70px]" : "w-64",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}

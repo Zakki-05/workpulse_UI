@@ -152,12 +152,13 @@ export function EmployeesPage() {
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Full Name</label>
-            <Input placeholder="Jane Doe" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+            <label htmlFor="emp-full-name" className="mb-1 block text-xs font-medium text-muted-foreground">Full Name</label>
+            <Input id="emp-full-name" placeholder="Jane Doe" value={fullName} onChange={(e) => setFullName(e.target.value)} />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
+            <label htmlFor="emp-email" className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
             <Input
+              id="emp-email"
               type="email"
               placeholder="jane@company.com"
               value={email}
@@ -165,10 +166,11 @@ export function EmployeesPage() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+            <label htmlFor="emp-designation" className="mb-1 block text-xs font-medium text-muted-foreground">
               Designation
             </label>
             <Input
+              id="emp-designation"
               placeholder="Software Engineer"
               value={designation}
               onChange={(e) => setDesignation(e.target.value)}

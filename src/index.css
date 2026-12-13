@@ -6,12 +6,14 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --color-background: var(--wp-bg-canvas);
+  --color-sidebar: var(--wp-bg-sidebar);
   --color-foreground: var(--wp-text-primary);
   --color-card: var(--wp-bg-surface);
   --color-card-foreground: var(--wp-text-primary);
   --color-primary: var(--wp-accent);
   --color-primary-hover: var(--wp-accent-hover);
   --color-primary-foreground: var(--wp-accent-fg);
+  --color-secondary: var(--wp-secondary);
   --color-pulse: var(--wp-pulse);
   --color-warning: var(--wp-warning);
   --color-danger: var(--wp-danger);
@@ -115,13 +117,13 @@
 }
 
 .primary-glow {
-  box-shadow: 0 0 20px -4px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 0 20px -4px rgba(59, 130, 246, 0.45);
 }
 
 .obsidian-radial-glow {
   background-image: radial-gradient(
     ellipse 60% 45% at 50% 0%,
-    rgba(99, 102, 241, 0.14),
+    rgba(59, 130, 246, 0.14),
     transparent 70%
   );
 }
@@ -132,9 +134,9 @@
   overflow-x: clip;
   background-color: var(--wp-bg-canvas);
   background-image:
-    radial-gradient(48% 36% at 14% 12%, rgba(99, 102, 241, 0.16), transparent 72%),
-    radial-gradient(42% 34% at 86% 18%, rgba(16, 185, 129, 0.11), transparent 72%),
-    radial-gradient(50% 38% at 52% 84%, rgba(56, 189, 248, 0.09), transparent 75%);
+    radial-gradient(48% 36% at 14% 12%, rgba(59, 130, 246, 0.14), transparent 72%),
+    radial-gradient(42% 34% at 86% 18%, rgba(6, 182, 212, 0.11), transparent 72%),
+    radial-gradient(50% 38% at 52% 84%, rgba(34, 197, 94, 0.08), transparent 75%);
 }
 
 .liquid-glass {
@@ -156,27 +158,26 @@
 .dark .liquid-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(255, 255, 255, 0.025) 100%
+    rgba(23, 32, 51, 0.86) 0%,
+    rgba(17, 24, 39, 0.72) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(148, 163, 184, 0.14);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
-    0 18px 42px -18px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 18px 42px -18px rgba(0, 0, 0, 0.55);
 }
 
 .liquid-glass:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.32);
+  transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.35);
 }
 
 .dark .liquid-glass:hover {
-  border-color: rgba(165, 180, 252, 0.28);
+  border-color: rgba(59, 130, 246, 0.42);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
-    0 22px 48px -18px rgba(0, 0, 0, 0.78),
-    0 0 28px -12px rgba(99, 102, 241, 0.35);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 22px 48px -18px rgba(0, 0, 0, 0.68),
+    0 0 28px -12px rgba(59, 130, 246, 0.28);
 }
 
 .liquid-glass-strong {
