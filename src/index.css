@@ -347,31 +347,40 @@
 
 @keyframes wpLogo3DFloat {
   0%, 100% {
-    transform: rotateY(-10deg) rotateX(6deg) translateY(0px);
+    transform: rotateY(-22deg) rotateX(11deg) translateY(0px);
   }
   50% {
-    transform: rotateY(10deg) rotateX(-5deg) translateY(-1.5px);
+    transform: rotateY(22deg) rotateX(-8deg) translateY(-2px);
   }
 }
 
 @keyframes wpLogoShadowBreath {
   0%, 100% {
-    transform: translateZ(-12px) translateY(4px) scale(0.94);
-    opacity: 0.42;
+    transform: translateZ(-10px) translateY(6px) scaleX(0.92);
+    opacity: 0.48;
   }
   50% {
-    transform: translateZ(-14px) translateY(6px) scale(0.98);
-    opacity: 0.62;
+    transform: translateZ(-10px) translateY(8px) scaleX(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes wpRingOrbit {
+  0% {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateZ(360deg);
   }
 }
 
 .wp-logo-3d-stage {
-  perspective: 680px;
+  perspective: 260px;
 }
 
 .wp-logo-3d-body {
   transform-style: preserve-3d;
-  animation: wpLogo3DFloat 5.2s ease-in-out infinite;
+  animation: wpLogo3DFloat 4.4s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -379,18 +388,18 @@
   animation-play-state: paused;
 }
 
-.wp-logo-3d-depth {
-  transform: translateZ(-9px) translateY(2px);
-  filter: blur(0.6px);
-  opacity: 0.45;
-}
-
 .wp-logo-3d-shadow {
-  animation: wpLogoShadowBreath 5.2s ease-in-out infinite;
+  animation: wpLogoShadowBreath 4.4s ease-in-out infinite;
 }
 
 .wp-logo-3d-pulse {
-  transform: translateZ(14px);
+  transform: translateZ(10px);
+}
+
+.wp-logo-orbit-ring {
+  transform-style: preserve-3d;
+  animation: wpRingOrbit 6s linear infinite;
+  will-change: transform;
 }
 
 .wp-wordmark-3d {
