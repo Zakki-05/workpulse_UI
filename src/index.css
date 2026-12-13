@@ -273,6 +273,91 @@
   transform: translateX(120%);
 }
 
+/* WorkPulse Logo Heartbeat Animations */
+@keyframes wpPulseTravel {
+  0% {
+    stroke-dashoffset: 122;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  72% {
+    stroke-dashoffset: -24;
+    opacity: 1;
+  }
+  84%, 100% {
+    stroke-dashoffset: -24;
+    opacity: 0;
+  }
+}
+
+@keyframes wpLogoHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.06);
+  }
+  46% {
+    transform: scale(0.985);
+  }
+  54% {
+    transform: scale(1.035);
+  }
+  64% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wpHaloBreath {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.9);
+  }
+  44% {
+    opacity: 0.72;
+    transform: scale(1.18);
+  }
+  62% {
+    opacity: 0.35;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes wpWordmarkSheen {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.wp-pulse-trace {
+  stroke-dasharray: 22 100;
+  stroke-dashoffset: 122;
+  animation: wpPulseTravel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.wp-logo-heartbeat {
+  transform-origin: center;
+  animation: wpLogoHeartbeat 2.4s ease-in-out infinite;
+}
+
+.wp-halo-breath {
+  animation: wpHaloBreath 2.4s ease-in-out infinite;
+}
+
+.wp-wordmark-pulse {
+  background: linear-gradient(90deg, #3b82f6 0%, #22d3ee 45%, #10b981 75%, #3b82f6 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wpWordmarkSheen 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

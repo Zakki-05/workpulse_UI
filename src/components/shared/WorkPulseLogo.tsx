@@ -32,19 +32,18 @@ export function WorkPulseLogo({
   const shouldAnimate = animated && !prefersReducedMotion;
 
   return (
-    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+    <div className={cn("group inline-flex items-center gap-2.5 select-none", className)}>
       <motion.div
-        whileHover={shouldAnimate ? { scale: 1.06 } : undefined}
-        transition={{ type: "spring", stiffness: 320, damping: 20 }}
+        whileHover={shouldAnimate ? { scale: 1.1 } : undefined}
+        whileTap={shouldAnimate ? { scale: 0.96 } : undefined}
+        transition={{ type: "spring", stiffness: 360, damping: 20 }}
         className={cn("relative flex items-center justify-center", dims.box)}
       >
         {/* Ambient radial pulse glow behind the center peak */}
         {shouldAnimate && (
-          <motion.div
+          <div
             aria-hidden="true"
-            animate={{ opacity: [0.25, 0.65, 0.25], scale: [0.92, 1.08, 0.92] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute inset-1 rounded-full bg-pulse/20 blur-md"
+            className="wp-halo-breath pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.42)_0%,rgba(59,130,246,0.22)_50%,transparent_75%)] blur-md"
           />
         )}
 
@@ -53,7 +52,10 @@ export function WorkPulseLogo({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           shapeRendering="geometricPrecision"
-          className="relative h-full w-full shrink-0 overflow-visible"
+          className={cn(
+            "relative h-full w-full shrink-0 overflow-visible transition-transform duration-300",
+            shouldAnimate && "wp-logo-heartbeat"
+          )}
           role="img"
           aria-label="WorkPulse logo"
         >
@@ -129,31 +131,44 @@ export function WorkPulseLogo({
             transition={{ duration: 0.9, ease: "easeInOut" }}
           />
 
-          {/* Traveling Live Pulse Energy Spark */}
+          {/* Traveling Live Pulse Energy Spark (normalized pathLength for crisp motion at any size) */}
           {shouldAnimate && (
-            <motion.path
-              d="M18 48 H37 L44 33 L51 58 L60 12 L69 58 L76 33 L83 48 H102"
-              stroke="#FAFAFA"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter={`url(#${glowFilter})`}
-              strokeDasharray="24 180"
-              animate={{ strokeDashoffset: [204, 0] }}
-              transition={{
-                duration: 2.2,
-                repeat: Infinity,
-                repeatDelay: 0.6,
-                ease: "easeInOut",
-              }}
-            />
+            <>
+              <path
+                d="M18 48 H37 L44 33 L51 58 L60 12 L69 58 L76 33 L83 48 H102"
+                pathLength={100}
+                stroke="#34D399"
+                strokeWidth="7.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter={`url(#${glowFilter})`}
+                className="wp-pulse-trace opacity-60"
+              />
+              <path
+                d="M18 48 H37 L44 33 L51 58 L60 12 L69 58 L76 33 L83 48 H102"
+                pathLength={100}
+                stroke="#F8FAFC"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter={`url(#${glowFilter})`}
+                className="wp-pulse-trace"
+              />
+            </>
           )}
         </svg>
       </motion.div>
 
       {showWordmark && (
         <span className={cn("font-semibold tracking-tight text-foreground", dims.text)}>
-          Work<span className="text-primary-hover">Pulse</span>
+          Work
+          <span
+            className={cn(
+              shouldAnimate ? "wp-wordmark-pulse" : "text-primary-hover"
+            )}
+          >
+            Pulse
+          </span>
         </span>
       )}
     </div>
